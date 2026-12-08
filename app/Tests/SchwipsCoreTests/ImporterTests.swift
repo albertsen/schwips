@@ -107,4 +107,70 @@ struct ImporterTests {
         try used.seedGrapesIfEmpty()
         #expect(try used.grapes().isEmpty)
     }
+
+    // MARK: Rating and notes
+
+    /// A bottle of Diel "Eierfels" 2023 that brings stars and notes.
+    private func owned(rating: Int? = 4, notes: String? = "Saftig.", number: Int? = nil) -> String {
+        var wine = #""producer":"Diel","name":"Eierfels","vintage":2023,"wine_type":"wine","import_confidence":1"#
+        if let rating { wine += #","rating":\#(rating)"# }
+        if let notes { wine += #","user_notes":"\#(notes)""# }
+        let target = number.map { #""wine_number":\#($0),"# } ?? ""
+        return #"{\#(target)"wine":{\#(wine)},"bottle":{}}"#
+    }
+
+    @Test func aNewWineGetsRatingAndNotes() async throws {
+        let cellar = try makeCellar()
+        let outcome = try await importing(request([owned()]), into: cellar)
+        let wine = try #require(try cellar.wine(number: outcome.newWineNumbers[0]))
+        #expect(wine.rating == 4)
+        #expect(wine.userNotes == "Saftig.")
+        #expect(wine.notes == nil)
+        #expect(wine.dataSources["user_notes"] == .user)
+        #expect(outcome.kept.isEmpty)
+    }
+
+    @Test func onlyWhatIsEmptyIsFilled() async throws {
+        let cellar = try makeCellar()
+        let wine = try addWine(cellar, number: 7, producer: "Diel", name: "Eierfels", vintage: 2023)
+        wine.userNotes = "Von mir."
+        try cellar.context.save()
+
+        let outcome = try await importing(request([owned()]), into: cellar)
+        #expect(outcome.matchedWineNumbers == [7])
+        #expect(wine.userNotes == "Von mir.")
+        #expect(wine.rating == 4)
+        #expect(wine.dataSources["user_notes"] == nil)
+        #expect(outcome.kept == [ImportOutcome.Kept(number: 7, fields: ["user_notes"])])
+    }
+
+    @Test func aRepeatedImportKeepsNothingAndDoublesNothing() async throws {
+        let cellar = try makeCellar()
+        _ = try await importing(request([owned()]), into: cellar)
+        let outcome = try await importing(request([owned()]), into: cellar)
+        let wine = try #require(try cellar.wine(number: 1))
+        #expect(wine.userNotes == "Saftig." && wine.rating == 4)
+        #expect(wine.inStockCount == 2)
+        #expect(outcome.kept.isEmpty)
+    }
+
+    @Test func aWineNamedByNumberGetsThemTooAndKeepsWhatItHas() async throws {
+        let cellar = try makeCellar()
+        let wine = try addWine(cellar, number: 7, producer: "Korrell")
+        _ = try await importing(request([owned(number: 7)]), into: cellar)
+        #expect(wine.rating == 4 && wine.userNotes == "Saftig.")
+        #expect(wine.producer == "Korrell" && wine.name == nil)
+
+        let outcome = try await importing(
+            request([owned(rating: 2, notes: "Anders.", number: 7), owned(rating: 1, notes: nil, number: 7)]), into: cellar
+        )
+        #expect(wine.rating == 4 && wine.userNotes == "Saftig.")
+        #expect(outcome.kept == [ImportOutcome.Kept(number: 7, fields: ["rating", "user_notes"])])
+    }
+
+    @Test func aRatingOfSixImportsNothing() throws {
+        #expect(throws: ImportError("Bottle 2: “rating” must be between 1 and 5.")) {
+            _ = try request([owned(), owned(rating: 6)])
+        }
+    }
 }

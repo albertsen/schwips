@@ -31,6 +31,8 @@ final class AgentServer {
     private(set) var listenerFailed = false
     /// The number of agents that may use the cellar right now.
     private(set) var connectedCount = 0
+    /// Their names, as each said hello, for the setup guide.
+    private(set) var connectedNames: [String] = []
     /// Since Schwips was opened.
     private(set) var lastChange: LastChange?
 
@@ -128,19 +130,21 @@ final class AgentServer {
     // MARK: From the connections
 
     func connected(_ connection: AgentConnection) {
-        updateCount()
+        updateAgents()
     }
 
     func closed(_ connection: AgentConnection) {
         connections.removeAll { $0 === connection }
-        updateCount()
+        updateAgents()
     }
 
     func record(_ change: AgentChange) {
         lastChange = LastChange(date: .now, change: change)
     }
 
-    private func updateCount() {
-        connectedCount = connections.count { $0.isAgent }
+    private func updateAgents() {
+        let agents = connections.filter(\.isAgent)
+        connectedCount = agents.count
+        connectedNames = agents.compactMap { $0.client?.name }
     }
 }

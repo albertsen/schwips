@@ -71,7 +71,7 @@ import.
 ### Requirement: Settings offers the lines that connect an agent
 The tab SHALL have a section `Connect an agent` / `Einen Agenten verbinden` with one row each for
 Claude Code, Claude Desktop and Codex. The Claude Code and Codex rows SHALL hold the command for
-the running copy of Schwips and a `Copy` / `Kopieren` button.
+the running copy of Schwips with a copy icon, labelled `Copy` / `Kopieren`.
 
 #### Scenario: The section's texts
 - **WHEN** the user looks at the section

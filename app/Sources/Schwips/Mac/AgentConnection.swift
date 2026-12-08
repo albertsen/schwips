@@ -11,6 +11,8 @@ final class AgentConnection {
     private let makeTools: (_ mayWrite: @escaping @MainActor () -> Bool) -> AgentTools
     /// Set by a valid hello; nil until then.
     private var tools: AgentTools?
+    /// The agent's name and version, from the hello.
+    private(set) var client: AgentClientInfo?
     private var buffer = LineBuffer(limit: AgentLink.maxHelloBytes)
     private var inbox: [Data] = []
     private var isWorking = false
@@ -99,6 +101,7 @@ final class AgentConnection {
             return
         }
         buffer.limit = AgentLink.maxLineBytes
+        client = hello.client
         // Once this connection ends, or the checkbox is cleared, its calls save nothing.
         tools = makeTools { [weak self] in self?.isAgent == true }
         server?.connected(self)

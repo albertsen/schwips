@@ -98,12 +98,12 @@ public struct AgentToolCatalog: Sendable {
                  "Lists the cellar’s grapes with their synonyms and how many wines have each.",
                  .read, []),
             tool("get_import_guide", "Import Guide",
-                 "Gives the rules for reading label photos and researching wines. Call it before import_wines.",
+                 "Gives the rules for importing bottles, from label photos or from a list of wines such as a CellarTracker export, and for researching them. Call it before import_wines.",
                  .read, []),
 
             // Changing
             tool("import_wines", "Import Wines",
-                 "Adds researched bottles with their label photos, all or nothing. A bottle goes to the wine named by wine_number, or to the wine it matches; otherwise a new wine is created. Read get_import_guide first. Photo files stay where they are.",
+                 "Adds bottles, researched from label photos or taken from a list such as a CellarTracker export, all or nothing. A bottle goes to the wine named by wine_number, or to the wine it matches; otherwise a new wine is created. Read get_import_guide first. Photo files stay where they are.",
                  .change, [param("bottles", array(importBottle, "The bottles, one entry per physical bottle."), required: true)]),
             tool("update_wine", "Edit Wine",
                  "Changes the values given and leaves the others as they are; null removes a value. Saves all of them or none. Say in source where changed facts come from.",
@@ -248,6 +248,8 @@ public struct AgentToolCatalog: Sendable {
                 ("description", .string(paired(Self.sources, "For each field, where its value came from."))),
             ])),
             param("import_confidence", self.decimal("How sure you are of the wine’s data, 0 to 1."), required: true),
+            param("rating", nullable("integer", "The user’s rating, 1 to 5 stars. A wine that has one keeps it.")),
+            param("user_notes", nullable("string", "The user’s own notes. A wine that has some keeps them.")),
         ])
         let statuses = BottleStatus.allCases.map { ($0.rawValue, AgentEncoding.name($0)) }
         let bottleData = object([

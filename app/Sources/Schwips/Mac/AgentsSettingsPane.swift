@@ -1,4 +1,3 @@
-import AppKit
 import SwiftData
 import SwiftUI
 import SchwipsCore
@@ -22,6 +21,7 @@ struct SettingsView: View {
 struct AgentsSettingsPane: View {
     @Environment(AgentServer.self) private var server
     @Environment(\.locale) private var locale
+    @Environment(\.openWindow) private var openWindow
     @Query(filter: #Predicate<ImportRecord> { $0.statusRaw == "imported" }, sort: \ImportRecord.finishedAt, order: .reverse)
     private var imports: [ImportRecord]
     @State private var showsHelp = false
@@ -161,10 +161,13 @@ struct AgentsSettingsPane: View {
                 }
                 setupRow("Codex", lines.codex)
             }
-            Button("How to connect other agents…") { showsHelp = true }
-                .buttonStyle(.link)
-                .font(.callout)
-                .padding(.leading, Self.labelWidth + 10)
+            VStack(alignment: .leading, spacing: 6) {
+                Button("Guide me through the setup…") { openWindow(id: SetupGuideScene.id) }
+                Button("How to connect other agents…") { showsHelp = true }
+            }
+            .buttonStyle(.link)
+            .font(.callout)
+            .padding(.leading, Self.labelWidth + 10)
         }
     }
 
@@ -179,103 +182,6 @@ struct AgentsSettingsPane: View {
         Text(verbatim: name)
             .frame(width: Self.labelWidth, alignment: .trailing)
             .gridColumnAlignment(.trailing)
-    }
-}
-
-/// Writes the desktop extension and opens it with Claude Desktop, which asks
-/// the user to install it.
-private struct ClaudeDesktopButton: View {
-    var helperPath: String
-    @Environment(\.locale) private var locale
-    @State private var claude = Self.findClaude()
-    @State private var failed = false
-
-    private static func findClaude() -> URL? {
-        NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.anthropic.claudefordesktop")
-    }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Button("Add to Claude Desktop…") { add() }
-                .disabled(claude == nil)
-            note
-                .font(.caption)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        // Claude Desktop may have been installed while Settings was open.
-        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-            claude = Self.findClaude()
-        }
-    }
-
-    @ViewBuilder
-    private var note: some View {
-        if claude == nil {
-            Text("Claude Desktop isn’t installed.").foregroundStyle(.secondary)
-        } else if failed {
-            Text("Claude Desktop couldn’t be opened.").foregroundStyle(Theme.error)
-        } else {
-            Text("Claude Desktop then asks you to install it.").foregroundStyle(.secondary)
-        }
-    }
-
-    private func add() {
-        guard let claude else { return }
-        failed = false
-        do {
-            let folder = FileManager.default.temporaryDirectory.appending(path: "ClaudeDesktop", directoryHint: .isDirectory)
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            let file = folder.appending(path: DesktopExtension.fileName)
-            let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
-            let bundle = DesktopExtension(helperPath: helperPath, appVersion: version, icon: Self.icon(), locale: locale)
-            try bundle.data.write(to: file, options: .atomic)
-            NSWorkspace.shared.open([file], withApplicationAt: claude, configuration: NSWorkspace.OpenConfiguration()) { @Sendable _, error in
-                if error != nil {
-                    Task { @MainActor in failed = true }
-                }
-            }
-        } catch {
-            failed = true
-        }
-    }
-
-    /// The app's icon as a PNG.
-    private static func icon() -> Data? {
-        let size = 256
-        guard let image = NSBitmapImageRep(
-            bitmapDataPlanes: nil, pixelsWide: size, pixelsHigh: size, bitsPerSample: 8, samplesPerPixel: 4,
-            hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
-        ), let context = NSGraphicsContext(bitmapImageRep: image) else { return nil }
-        NSGraphicsContext.saveGraphicsState()
-        defer { NSGraphicsContext.restoreGraphicsState() }
-        NSGraphicsContext.current = context
-        NSApplication.shared.applicationIconImage.draw(in: NSRect(x: 0, y: 0, width: size, height: size))
-        return image.representation(using: .png, properties: [:])
-    }
-}
-
-/// A line to paste, in a monospaced box, with its Copy button.
-private struct AgentSetupLine: View {
-    var line: String
-
-    var body: some View {
-        HStack(spacing: 10) {
-            Text(verbatim: line)
-                .font(.system(size: 11, design: .monospaced))
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .truncationMode(.middle)
-                .textSelection(.enabled)
-                .padding(.horizontal, 8)
-                .frame(maxWidth: .infinity, minHeight: 24, alignment: .leading)
-                .background(Color(nsColor: .textBackgroundColor), in: RoundedRectangle(cornerRadius: 5))
-                .overlay { RoundedRectangle(cornerRadius: 5).strokeBorder(Color.secondary.opacity(0.3)) }
-                .help(Text(verbatim: line))
-            Button("Copy") {
-                NSPasteboard.general.clearContents()
-                NSPasteboard.general.setString(line, forType: .string)
-            }
-        }
     }
 }
 
@@ -320,14 +226,17 @@ private struct AgentsHelpSheet: View {
 }
 
 /// Fills `AgentsLine`: whether the server is on, how many agents are connected,
-/// and how to open Settings.
+/// and how to open Settings and the setup guide.
 struct AgentsLineModifier: ViewModifier {
     @Environment(AgentServer.self) private var server
     @Environment(\.openSettings) private var openSettings
+    @Environment(\.openWindow) private var openWindow
 
     func body(content: Content) -> some View {
-        content.environment(\.agentsLine, AgentsLine(isOn: server.isEnabled, connected: server.connectedCount, openSettings: {
-            openSettings()
-        }))
+        content.environment(\.agentsLine, AgentsLine(
+            isOn: server.isEnabled, connected: server.connectedCount,
+            openSettings: { openSettings() },
+            openSetup: { openWindow(id: SetupGuideScene.id) }
+        ))
     }
 }

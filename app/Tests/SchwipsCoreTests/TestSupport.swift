@@ -2,6 +2,7 @@ import CoreGraphics
 import Foundation
 import ImageIO
 import SwiftData
+import Testing
 import UniformTypeIdentifiers
 @testable import SchwipsCore
 
@@ -92,4 +93,17 @@ func temporaryFolder() throws -> URL {
     let url = FileManager.default.temporaryDirectory.appending(path: "schwips-tests-\(UUID().uuidString)", directoryHint: .isDirectory)
     try FileManager.default.createDirectory(at: url, withIntermediateDirectories: true)
     return url
+}
+
+/// The German value of a catalog key. The test runner has no catalog, so it is
+/// read from the file.
+func german(_ key: String) throws -> String {
+    typealias JSON = [String: Any]
+    let url = URL(fileURLWithPath: #filePath)
+        .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        .appending(path: "Resources/Localizable.xcstrings")
+    let root = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? JSON)
+    let entry = (root["strings"] as? [String: JSON])?[key]
+    let unit = ((entry?["localizations"] as? JSON)?["de"] as? JSON)?["stringUnit"] as? JSON
+    return try #require(unit?["value"] as? String, "\(key) has no German value")
 }

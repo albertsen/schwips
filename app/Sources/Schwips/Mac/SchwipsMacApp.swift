@@ -3,13 +3,16 @@ import SwiftData
 import SwiftUI
 import SchwipsCore
 
-// Mac-only: the app, its main window, the photo viewer, Settings and menus.
+// Mac-only: the app, its main window, the photo viewer, the setup guide, Settings
+// and menus.
 
 @main
 struct SchwipsMacApp: App {
     @State private var app: AppState
     /// The MCP server's end in the app: agents reach the cellar through it.
     private let agentServer: AgentServer
+    /// A fresh install: the main window opens the setup guide.
+    @State private var opensSetupGuide: Bool
 
     init() {
         let url: URL
@@ -26,6 +29,12 @@ struct SchwipsMacApp: App {
         let server = AgentServer(container: container) { state.follow($0) }
         server.start()
         agentServer = server
+        let defaults = UserDefaults.standard
+        _opensSetupGuide = State(initialValue: SetupGuideLaunch.opensGuide(
+            isCellarEmpty: (try? container.mainContext.fetchCount(FetchDescriptor<Wine>())) == 0,
+            serverSetting: defaults.object(forKey: AgentServer.enabledKey) as? Bool,
+            wasShown: defaults.bool(forKey: SetupGuideLaunch.shownKey)
+        ))
     }
 
     var body: some Scene {
@@ -33,6 +42,7 @@ struct SchwipsMacApp: App {
         Window("Schwips", id: "main") {
             RootView()
                 .restoresWindowFrame(named: "main")
+                .modifier(SetupGuideAtLaunch(isPending: $opensSetupGuide))
                 .environment(app)
                 // The modifier reads the server, so the server goes in outside it.
                 .modifier(AgentsLineModifier())
@@ -42,6 +52,7 @@ struct SchwipsMacApp: App {
         .commands {
             SidebarCommands()
             CellarCommands()
+            SetupGuideCommands()
         }
 
         WindowGroup(id: PhotoTarget.windowID, for: PhotoTarget.self) { $target in
@@ -50,6 +61,8 @@ struct SchwipsMacApp: App {
         }
         .modelContainer(app.container)
         .defaultSize(width: 760, height: 760)
+
+        SetupGuideScene(server: agentServer)
 
         Settings {
             SettingsView()

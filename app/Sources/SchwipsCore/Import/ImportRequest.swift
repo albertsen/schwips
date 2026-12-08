@@ -56,9 +56,15 @@ public struct ImportWine: Decodable, Sendable {
     public var dataSources: [String: Provenance]?
     public var importConfidence: Double
     public var grapes: [GrapeEntry]?
+    /// 1 to 5 stars and the user's own notes. Unlike the facts above, they also
+    /// reach a wine that exists, where it has none (`Cellar.importBottles`).
+    public var rating: Int?
+    public var userNotes: String?
 
     enum CodingKeys: String, CodingKey {
         case producer, name, vintage, color, sweetness, region, country, appellation, vineyard, abv, closure, description, grapes
+        case rating
+        case userNotes = "user_notes"
         case wineType = "wine_type"
         case qualityLevel = "quality_level"
         case residualSugar = "residual_sugar_gl"
@@ -141,6 +147,9 @@ extension ImportRequest {
                 }
                 if !(0...1).contains(wine.importConfidence) {
                     throw fail("import_confidence", String(localized: "must be between 0 and 1."))
+                }
+                if let rating = wine.rating, !(1...5).contains(rating) {
+                    throw fail("rating", String(localized: "must be between 1 and 5."))
                 }
                 for grape in wine.grapes ?? [] where grape.canonical.trimmingCharacters(in: .whitespaces).isEmpty {
                     throw fail("canonical", String(localized: "must not be empty."))

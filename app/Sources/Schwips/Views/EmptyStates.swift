@@ -15,7 +15,7 @@ struct EmptyCellarView: View {
         } description: {
             Text("Switch on the MCP server, connect your agent and ask it to import your label photos. New bottles appear here by themselves.")
         } actions: {
-            Button("Open Settings…") { line.openSettings() }
+            Button("Set Up Your Agent…") { line.openSetup() }
         }
     }
 }

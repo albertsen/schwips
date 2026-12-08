@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ is connected.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist verbunden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is connected."
+          }
+        }
+      }
+    },
     "%@ · %@": {
       "localizations": {
         "de": {
@@ -577,6 +593,38 @@
         }
       }
     },
+    "Add a local MCP server to your agent with this command, without arguments or key:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge deinem Agenten einen lokalen MCP-Server mit diesem Befehl hinzu, ohne Argumente und Schlüssel:"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a local MCP server to your agent with this command, without arguments or key:"
+          }
+        }
+      }
+    },
+    "Add new bottles": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Flaschen anlegen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add new bottles"
+          }
+        }
+      }
+    },
     "Add to Claude Desktop…": {
       "localizations": {
         "de": {
@@ -589,6 +637,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add to Claude Desktop…"
+          }
+        }
+      }
+    },
+    "Adds bottles, researched from label photos or taken from a list such as a CellarTracker export, all or nothing. A bottle goes to the wine named by wine_number, or to the wine it matches; otherwise a new wine is created. Read get_import_guide first. Photo files stay where they are.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legt Flaschen an, recherchiert aus Etikettfotos oder übernommen aus einer Liste wie einem CellarTracker-Export, ganz oder gar nicht. Eine Flasche kommt zum Wein mit der wine_number oder zum passenden Wein; sonst entsteht ein neuer. Lies zuerst get_import_guide. Die Fotodateien bleiben, wo sie sind."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds bottles, researched from label photos or taken from a list such as a CellarTracker export, all or nothing. A bottle goes to the wine named by wine_number, or to the wine it matches; otherwise a new wine is created. Read get_import_guide first. Photo files stay where they are."
           }
         }
       }
@@ -621,22 +685,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adds one 750 ml bottle in stock with the wine’s price."
-          }
-        }
-      }
-    },
-    "Adds researched bottles with their label photos, all or nothing. A bottle goes to the wine named by wine_number, or to the wine it matches; otherwise a new wine is created. Read get_import_guide first. Photo files stay where they are.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nimmt recherchierte Flaschen mit ihren Etikettfotos auf, alles oder nichts. Eine Flasche kommt zum Wein, den wine_number nennt, oder zum Wein, der übereinstimmt; sonst entsteht ein neuer Wein. Lies zuerst get_import_guide. Die Fotodateien bleiben, wo sie sind."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adds researched bottles with their label photos, all or nothing. A bottle goes to the wine named by wine_number, or to the wine it matches; otherwise a new wine is created. Read get_import_guide first. Photo files stay where they are."
           }
         }
       }
@@ -721,6 +769,38 @@
         }
       }
     },
+    "Another agent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anderer Agent"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another agent"
+          }
+        }
+      }
+    },
+    "Any agent that can start a local MCP server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder Agent, der einen lokalen MCP-Server starten kann"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any agent that can start a local MCP server"
+          }
+        }
+      }
+    },
     "Any agent that can start a local MCP server can use Schwips. Add a server with these settings:": {
       "localizations": {
         "de": {
@@ -769,6 +849,54 @@
         }
       }
     },
+    "Ask about your cellar": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach deinem Keller fragen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask about your cellar"
+          }
+        }
+      }
+    },
+    "Attach the three files to a chat with this sentence:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hänge die drei Dateien mit diesem Satz an einen Chat an:"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attach the three files to a chat with this sentence:"
+          }
+        }
+      }
+    },
+    "Back": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back"
+          }
+        }
+      }
+    },
     "Bottle %lld: wine %lld isn’t in the cellar.": {
       "localizations": {
         "de": {
@@ -797,6 +925,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bottle %1$lld: “%2$@” %3$@"
+          }
+        }
+      }
+    },
+    "Bottles in Stock": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flaschen im Bestand"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bottles in Stock"
           }
         }
       }
@@ -961,6 +1105,22 @@
         }
       }
     },
+    "Claude Desktop needs the files’ paths: select the photos in Finder, press ⌥⌘C and paste them after the sentence.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop braucht die Pfade der Dateien: Markiere die Fotos im Finder, drücke ⌥⌘C und füge sie hinter dem Satz ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop needs the files’ paths: select the photos in Finder, press ⌥⌘C and paste them after the sentence."
+          }
+        }
+      }
+    },
     "Claude Desktop then asks you to install it.": {
       "localizations": {
         "de": {
@@ -973,6 +1133,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Claude Desktop then asks you to install it."
+          }
+        }
+      }
+    },
+    "Click “Add to Claude Desktop…”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klicke auf „Zu Claude Desktop hinzufügen…“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Click “Add to Claude Desktop…”."
           }
         }
       }
@@ -1057,6 +1233,22 @@
         }
       }
     },
+    "Coming from CellarTracker?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kommst von CellarTracker?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coming from CellarTracker?"
+          }
+        }
+      }
+    },
     "Command": {
       "localizations": {
         "de": {
@@ -1069,6 +1261,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Command"
+          }
+        }
+      }
+    },
+    "Confirm the installation in Claude.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bestätige die Installation in Claude."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm the installation in Claude."
+          }
+        }
+      }
+    },
+    "Connect %@": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ verbinden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect %@"
           }
         }
       }
@@ -1105,6 +1329,22 @@
         }
       }
     },
+    "Connect your agent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deinen Agenten verbinden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect your agent"
+          }
+        }
+      }
+    },
     "Connected": {
       "localizations": {
         "de": {
@@ -1121,6 +1361,38 @@
         }
       }
     },
+    "Consumed Bottles": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Getrunkene Flaschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Consumed Bottles"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
     "Copy": {
       "localizations": {
         "de": {
@@ -1133,6 +1405,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copy"
+          }
+        }
+      }
+    },
+    "Copy a sentence into your agent, or say it in your own words.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiere einen Satz in deinen Agenten oder sag es in eigenen Worten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy a sentence into your agent, or say it in your own words."
           }
         }
       }
@@ -1261,6 +1549,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Double-click to edit"
+          }
+        }
+      }
+    },
+    "Download the three files:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade die drei Dateien herunter:"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download the three files:"
           }
         }
       }
@@ -1553,6 +1857,22 @@
         }
       }
     },
+    "Find the right wine": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den passenden Wein finden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find the right wine"
+          }
+        }
+      }
+    },
     "First year of the drinking window.": {
       "localizations": {
         "de": {
@@ -1649,6 +1969,22 @@
         }
       }
     },
+    "Give your agent this sentence:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib deinem Agenten diesen Satz:"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Give your agent this sentence:"
+          }
+        }
+      }
+    },
     "Given away": {
       "localizations": {
         "de": {
@@ -1697,18 +2033,18 @@
         }
       }
     },
-    "Gives the rules for reading label photos and researching wines. Call it before import_wines.": {
+    "Gives the rules for importing bottles, from label photos or from a list of wines such as a CellarTracker export, and for researching them. Call it before import_wines.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gibt die Regeln zum Lesen von Etikettfotos und zum Recherchieren von Weinen. Ruf sie vor import_wines auf."
+            "value": "Gibt die Regeln für den Import von Flaschen, aus Etikettfotos oder aus einer Weinliste wie einem CellarTracker-Export, und für die Recherche. Ruf es vor import_wines auf."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gives the rules for reading label photos and researching wines. Call it before import_wines."
+            "value": "Gives the rules for importing bottles, from label photos or from a list of wines such as a CellarTracker export, and for researching them. Call it before import_wines."
           }
         }
       }
@@ -1745,6 +2081,22 @@
         }
       }
     },
+    "Guide me through the setup…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schritt für Schritt einrichten…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guide me through the setup…"
+          }
+        }
+      }
+    },
     "Highest first": {
       "localizations": {
         "de": {
@@ -1773,6 +2125,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "History"
+          }
+        }
+      }
+    },
+    "How many bottles of red under €15 do I have?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wie viele Flaschen Rotwein unter 15 € habe ich?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How many bottles of red under €15 do I have?"
           }
         }
       }
@@ -1809,6 +2177,38 @@
         }
       }
     },
+    "I drank a bottle of the Riesling yesterday. Give it 4 stars.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ich habe gestern eine Flasche vom Riesling getrunken. Gib ihm 4 Sterne."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I drank a bottle of the Riesling yesterday. Give it 4 stars."
+          }
+        }
+      }
+    },
+    "If the browser shows text instead of saving a file, save the page with ⌘S.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt der Browser Text an, statt eine Datei zu sichern, sichere die Seite mit ⌘S."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the browser shows text instead of saving a file, save the page with ⌘S."
+          }
+        }
+      }
+    },
     "Import Guide": {
       "localizations": {
         "de": {
@@ -1837,6 +2237,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Import Wines"
+          }
+        }
+      }
+    },
+    "Import my CellarTracker export from my Downloads folder into Schwips.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importiere meinen CellarTracker-Export aus meinem Download-Ordner in Schwips."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import my CellarTracker export from my Downloads folder into Schwips."
+          }
+        }
+      }
+    },
+    "Import the attached CellarTracker export into Schwips.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importiere den angehängten CellarTracker-Export in Schwips."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import the attached CellarTracker export into Schwips."
+          }
+        }
+      }
+    },
+    "Import the label photos in ~/Desktop/Wine.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importiere die Etikettfotos in ~/Desktop/Wein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import the label photos in ~/Desktop/Wine."
+          }
+        }
+      }
+    },
+    "Import these label photos:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importiere diese Etikettfotos:"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import these label photos:"
           }
         }
       }
@@ -1929,6 +2393,54 @@
         }
       }
     },
+    "In the Terminal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Terminal"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In the Terminal"
+          }
+        }
+      }
+    },
+    "It answers from what is in your cellar.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er antwortet anhand deines Bestands."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It answers from what is in your cellar."
+          }
+        }
+      }
+    },
+    "It recommends from your bottles in stock, with a link to each wine.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er empfiehlt aus deinen vorrätigen Flaschen, mit einem Link zu jedem Wein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It recommends from your bottles in stock, with a link to each wine."
+          }
+        }
+      }
+    },
     "Its share of the wine, 0 to 100.": {
       "localizations": {
         "de": {
@@ -1941,6 +2453,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Its share of the wine, 0 to 100."
+          }
+        }
+      }
+    },
+    "Keep Schwips open while you use your agent. If you move the app, add Schwips again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass Schwips geöffnet, während du deinen Agenten verwendest. Verschiebst du die App, füge Schwips erneut hinzu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Schwips open while you use your agent. If you move the app, add Schwips again."
+          }
+        }
+      }
+    },
+    "Keep the cellar current": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den Keller aktuell halten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the cellar current"
           }
         }
       }
@@ -2795,18 +3339,18 @@
         }
       }
     },
-    "Open Settings…": {
+    "Open Terminal.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einstellungen öffnen…"
+            "value": "Öffne das Terminal."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Settings…"
+            "value": "Open Terminal."
           }
         }
       }
@@ -2823,6 +3367,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open photo %@"
+          }
+        }
+      }
+    },
+    "OpenAI’s agent in the Terminal": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Agent von OpenAI im Terminal"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI’s agent in the Terminal"
           }
         }
       }
@@ -2871,6 +3431,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Organic"
+          }
+        }
+      }
+    },
+    "Paste this command and press Return:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge diesen Befehl ein und drücke die Eingabetaste:"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paste this command and press Return:"
           }
         }
       }
@@ -3180,6 +3756,22 @@
         }
       }
     },
+    "Restart the agent and ask:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starte den Agenten neu und frag:"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restart the agent and ask:"
+          }
+        }
+      }
+    },
     "Schwips": {
       "localizations": {
         "de": {
@@ -3308,6 +3900,38 @@
         }
       }
     },
+    "Set Up Your Agent": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent einrichten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Up Your Agent"
+          }
+        }
+      }
+    },
+    "Set Up Your Agent…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agent einrichten…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set Up Your Agent…"
+          }
+        }
+      }
+    },
     "Sets where a bottle is.": {
       "localizations": {
         "de": {
@@ -3388,6 +4012,22 @@
         }
       }
     },
+    "Sign in at cellartracker.com in your browser.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich im Browser bei cellartracker.com an."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sign in at cellartracker.com in your browser."
+          }
+        }
+      }
+    },
     "Soonest first": {
       "localizations": {
         "de": {
@@ -3452,6 +4092,38 @@
         }
       }
     },
+    "Start a new chat and ask:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beginne einen neuen Chat und frag:"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a new chat and ask:"
+          }
+        }
+      }
+    },
+    "Start a new session with “%@” and ask:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starte eine neue Sitzung mit „%@“ und frag:"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start a new session with “%@” and ask:"
+          }
+        }
+      }
+    },
     "Status": {
       "localizations": {
         "de": {
@@ -3512,6 +4184,118 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taste."
+          }
+        }
+      }
+    },
+    "Tasting Notes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkostungsnotizen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasting Notes"
+          }
+        }
+      }
+    },
+    "The Chianti bottles are now on shelf B.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Chianti-Flaschen liegen jetzt in Regal B."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Chianti bottles are now on shelf B."
+          }
+        }
+      }
+    },
+    "The Claude app on your Mac": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Claude-App auf deinem Mac"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Claude app on your Mac"
+          }
+        }
+      }
+    },
+    "The MCP server is off. Turn it on to connect.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der MCP-Server ist aus. Schalte ihn ein, um zu verbinden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The MCP server is off. Turn it on to connect."
+          }
+        }
+      }
+    },
+    "The agent asks before adding wines you already have, and whether to research missing details.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Agent fragt, bevor er Weine hinzufügt, die du schon hast, und ob er fehlende Angaben recherchieren soll."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The agent asks before adding wines you already have, and whether to research missing details."
+          }
+        }
+      }
+    },
+    "The agent finds the wine and makes the change. ⌘Z doesn’t undo it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Agent findet den Wein und ändert ihn. ⌘Z widerruft das nicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The agent finds the wine and makes the change. ⌘Z doesn’t undo it."
+          }
+        }
+      }
+    },
+    "The agent reads the labels, researches the rest and adds the bottles.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Agent liest die Etiketten, recherchiert den Rest und legt die Flaschen an."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The agent reads the labels, researches the rest and adds the bottles."
           }
         }
       }
@@ -3932,6 +4716,38 @@
         }
       }
     },
+    "The user’s own notes. A wine that has some keeps them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die eigenen Notizen des Nutzers. Hat der Wein welche, bleiben sie."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The user’s own notes. A wine that has some keeps them."
+          }
+        }
+      }
+    },
+    "The user’s rating, 1 to 5 stars. A wine that has one keeps it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Bewertung des Nutzers, 1 bis 5 Sterne. Hat der Wein eine, bleibt sie."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The user’s rating, 1 to 5 stars. A wine that has one keeps it."
+          }
+        }
+      }
+    },
     "The vineyard.": {
       "localizations": {
         "de": {
@@ -4092,6 +4908,38 @@
         }
       }
     },
+    "Turn On": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einschalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn On"
+          }
+        }
+      }
+    },
+    "Turn on the MCP server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP-Server einschalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on the MCP server"
+          }
+        }
+      }
+    },
     "Type": {
       "localizations": {
         "de": {
@@ -4172,6 +5020,38 @@
         }
       }
     },
+    "Waiting for %@…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warte auf %@…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for %@…"
+          }
+        }
+      }
+    },
+    "Waiting for your agent…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warte auf deinen Agenten…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for your agent…"
+          }
+        }
+      }
+    },
     "Web addresses about the wine. Replaces them all.": {
       "localizations": {
         "de": {
@@ -4184,6 +5064,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Web addresses about the wine. Replaces them all."
+          }
+        }
+      }
+    },
+    "What should I drink soon?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was sollte ich bald trinken?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What should I drink soon?"
           }
         }
       }
@@ -4216,6 +5112,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "What the user paid, only if they say so."
+          }
+        }
+      }
+    },
+    "What you can ask": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was du fragen kannst"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you can ask"
           }
         }
       }
@@ -4316,6 +5228,22 @@
         }
       }
     },
+    "Which agent do you use?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welchen Agenten verwendest du?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which agent do you use?"
+          }
+        }
+      }
+    },
     "Which list. Without it, in_stock.": {
       "localizations": {
         "de": {
@@ -4328,6 +5256,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Which list. Without it, in_stock."
+          }
+        }
+      }
+    },
+    "Which wine goes with a salmon quiche?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welcher Wein passt zu einer Lachsquiche?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which wine goes with a salmon quiche?"
+          }
+        }
+      }
+    },
+    "Which wines do I have?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welche Weine habe ich?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which wines do I have?"
           }
         }
       }
@@ -4504,6 +5464,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Words to search for, like the search field."
+          }
+        }
+      }
+    },
+    "You can add more agents later.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Agenten kannst du später hinzufügen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can add more agents later."
+          }
+        }
+      }
+    },
+    "Your agent adds new bottles and answers questions about your cellar. Schwips talks to it through its MCP server, which only programs on this Mac can reach.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Agent legt neue Flaschen an und beantwortet Fragen zu deinem Keller. Schwips spricht mit ihm über seinen MCP-Server, den nur Programme auf diesem Mac erreichen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your agent adds new bottles and answers questions about your cellar. Schwips talks to it through its MCP server, which only programs on this Mac can reach."
+          }
+        }
+      }
+    },
+    "Your agent can bring over your bottles, drinking history, scores and tasting notes. Skip this if you don’t use CellarTracker.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Agent kann deine Flaschen, getrunkenen Weine, Punkte und Verkostungsnotizen übernehmen. Überspringe das, wenn du CellarTracker nicht nutzt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your agent can bring over your bottles, drinking history, scores and tasting notes. Skip this if you don’t use CellarTracker."
           }
         }
       }
@@ -4824,6 +5832,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Importing\nCall import_wines with one entry per physical bottle; no separate approval is needed. Give each photo as the full path of an image file on this Mac; Schwips never moves or changes the files. The import is all or nothing: on an error, fix the named problem and call again. If a call ends without an answer, check with list_wines before you try again, or the bottles are added twice. Afterwards tell the user what was imported, with each wine’s link, the open questions and the values you are unsure of."
+          }
+        }
+      }
+    },
+    "guide.list": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Weinliste importieren\nDiese Regeln gelten für eine Liste statt Etikettfotos, etwa einen CellarTracker-Export (Dateien mit den Flaschen im Bestand, den getrunkenen Flaschen und den Verkostungsnotizen, die über die Wein-Kennung der Liste zusammengehören). Wo sie von den Regeln oben zu Preisen, Quellen und Recherche abweichen, gelten sie. Lies die Dateien vollständig; kommen Umlaute oder Akzente kaputt heraus, lies sie als Windows-1252.\nStell dem Nutzer vor dem Import zwei Fragen. Erstens: Vergleiche die Liste mit list_wines (list all), nenne die Weine, die schon im Keller sind, und frag, ob das dieselben Flaschen oder zusätzliche sind. Importiere dieselben Flaschen nicht noch einmal; biete an, Bewertung und Notizen mit update_wine zu ergänzen, wo der Wein keine hat. Zweitens: ob du recherchieren sollst, was in der Liste fehlt, oder sie übernimmst, wie sie ist.\nEin Eintrag je Flasche: status in_stock, consumed mit dem Tag, an dem sie getrunken wurde, als consumed_date, oder gifted für eine verschenkte. Lass noch nicht gelieferte Käufe und Flaschen weg, die den Keller anders verlassen haben (verkauft, zerbrochen, verloren …), und sag dem Nutzer, welche.\nWerte aus der Liste sind die des Nutzers: Markiere sie in data_sources als user, Recherchiertes als research. import_confidence sagt, wie sicher du bist, die Liste richtig gelesen zu haben. Füge keine Fotos hinzu. Gib Tage wie 2026-11-23 an, egal wie die Liste sie schreibt. Das Bezahlte kommt in purchase_price; fülle current_value nur aus einem aktuellen Wert, den die Liste nennt, oder aus Recherche, die der Nutzer wollte. Preise gelten in Euro: Stehen die der Liste in einer anderen Währung, frag, bevor du umrechnest. Platzhalterjahre wie 1001 (ohne Jahrgang) oder 9999 bedeuten keinen Wert.\nPunkte und Notizen gehören in wine: rating und user_notes. Mach aus Punkten auf der 100er-Skala Sterne: 95–100 = 5, 90–94 = 4, 85–89 = 3, 80–84 = 2, unter 80 = 1; bei mehreren Wertungen zählt die neueste. Schreib alle Verkostungsnotizen eines Weins in user_notes, die neueste zuerst, jede mit ihrem Tag und der ursprünglichen Punktzahl.\nSchick eine große Liste in mehreren Aufrufen von etwa 20 Weinen, jeden Wein mit allen seinen Flaschen im selben Aufruf. Hat eine Flasche eine wine_number, gib wine trotzdem an, wenn es eine Bewertung oder Notizen gibt (producer, import_confidence, rating, user_notes). kept in der Antwort nennt Weine, die schon eine andere Bewertung oder andere Notizen hatten und sie behalten haben: Frag den Nutzer, bevor du einen davon mit update_wine änderst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importing a list of wines\nThese rules are for a list instead of label photos, such as a CellarTracker export (files with the bottles in stock, the consumed bottles and the tasting notes, which belong together by the list’s own wine identifier). Where they differ from the rules above about prices, sources and research, they apply. Read the files completely; if umlauts or accents come out broken, read them as Windows-1252.\nBefore importing, ask the user two things. First: compare the list with list_wines (list all), name the wines that are already in the cellar and ask whether those are the same bottles or additional ones. Don’t import the same bottles again; offer to add their rating and notes with update_wine where the wine has none. Second: whether to research what the list lacks or to take it as it is.\nOne entry per physical bottle: status in_stock, consumed with the day it was drunk as consumed_date, or gifted for one given away. Leave out pending purchases and bottles that left the cellar another way (sold, broken, lost …) and tell the user which.\nValues from the list are the user’s: mark them user in data_sources, and what you research research. import_confidence says how sure you are that you read the list right. Add no photos. Give days like 2026-11-23, whatever the list’s format. What was paid goes into purchase_price; fill current_value only from a current value the list names or from research the user asked for. Prices are in euros: if the list’s are in another currency, ask before converting them. Placeholder years such as 1001 (no vintage) or 9999 mean no value.\nScores and notes go in wine: rating and user_notes. Turn a 100-point score into stars: 95–100 = 5, 90–94 = 4, 85–89 = 3, 80–84 = 2, below 80 = 1; with several scores, take the newest. Put all the tasting notes of a wine into user_notes, newest first, each with its day and original score.\nSend a large list in several calls of about 20 wines, each wine with all its bottles in one call. For a bottle with wine_number, give wine as well if there is a rating or notes (producer, import_confidence, rating, user_notes). The answer’s kept names wines that already had another rating or notes and kept them: ask the user before you change one with update_wine."
           }
         }
       }

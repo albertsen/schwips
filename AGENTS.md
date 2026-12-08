@@ -31,6 +31,7 @@ Bundle id `de.juergenalbertsen.schwips`. The store is `~/Library/Containers/de.j
 - **A feature is not done until agents can use it too.** What the user can do with the cellar in the window gets a tool in `Agent/AgentToolCatalog.swift` and `Agent/AgentTools.swift`, with tests.
 - An agent starts `schwips-mcp` (in `Schwips.app/Contents/MacOS`, not sandboxed). It speaks MCP on stdio (`MCPSession`) and forwards `tools/list` and `tools/call` as JSON-RPC lines to the app on `127.0.0.1:47824` (`AgentLink`, `Mac/AgentServer.swift`). While the app is closed or the server off, it lists the tools itself and answers calls with the reason.
 - `Add to Claude Desktop…` writes `Schwips.mcpb` (`Agent/DesktopExtension.swift`): only a manifest and the icon, with the running copy's `schwips-mcp` as the command. A copy of the helper inside it would lose the app's texts and version.
+- The setup guide (`Mac/SetupGuide.swift`, steps in `Mac/SetupGuideSteps.swift`) is the `Window` with id `setup`: opened from Help, Settings and the empty cellar, and by itself once on a fresh install (`SetupGuideLaunch`). Which client name is which agent (`SetupAgent`), the texts per agent (`SetupTexts`) and the CellarTracker addresses are in the core, with tests. It changes nothing in the cellar, so it has no tool. The controls it shares with Settings are in `Mac/AgentSetupControls.swift`.
 - `AgentTools` runs on the main context and changes data through `Cellar` without an undo manager, so nothing of an agent's is on Edit → Undo. Tools that await (photo shrinking) ask `mayWrite` again before saving.
 - The sandboxed app never opens an agent's path: the helper reads the files of `import_wines` and `add_photos` and sends name and bytes.
 - Tool inputs are the stored English identifiers; results, descriptions and errors are in the app's language. Claude Code cuts instructions and descriptions at about 2 KB, so the import rules are the tool `get_import_guide` (`Agent/ImportGuide.swift`) and the pairing rules the `initialize` instructions (`AgentMessages`).
@@ -39,6 +40,8 @@ Bundle id `de.juergenalbertsen.schwips`. The store is `~/Library/Containers/de.j
 
 - The app is the **only** writer of the store.
 - An import is all or nothing: decode and check (`ImportRequest`, messages like "Bottle 2: “vintage” must be a whole number."), shrink the photos off the main actor (`PhotoShrinker`: JPEG, 2400 px, quality 0.85, plus a 240 px thumbnail), insert, one save (`CellarImporter`). Photo files are never moved, changed or deleted.
+- A wine's `rating` and `user_notes` are the exception to "a matched wine keeps its data": an import fills them wherever the wine has none, never overwrites, and answers with `kept`. `bottle.personal_rating` is separate and not shown in the window.
+- Lists such as a CellarTracker export are imported by the agent, not the app: the rules are the `guide.list` section of `ImportGuide`.
 - `ImportRecord` is the ledger: one `imported` record per import. `delete_wine` leaves a `skipped` record with the wine's number, which `nextWineNumber` respects.
 
 ## Data model essentials

@@ -397,6 +397,12 @@ public struct AgentTools {
         func references(_ numbers: [Int]) throws -> JSONValue {
             .array(try numbers.compactMap { try cellar.wine(number: $0) }.map(encoding.reference))
         }
+        let kept = try outcome.kept.compactMap { entry -> JSONValue? in
+            guard let wine = try cellar.wine(number: entry.number),
+                  var reference = encoding.reference(wine).object else { return nil }
+            reference["fields"] = .array(entry.fields.map(JSONValue.string))
+            return .object(reference)
+        }
         let numbers = outcome.newWineNumbers + outcome.matchedWineNumbers
         let subject = numbers.count == 1 ? try cellar.wine(number: numbers[0])?.fullName : nil
         return .changed(.fields([
@@ -404,6 +410,7 @@ public struct AgentTools {
             ("photos", .integer(outcome.photoCount)),
             ("new_wines", try references(outcome.newWineNumbers)),
             ("added_to", try references(outcome.matchedWineNumbers)),
+            ("kept", .array(kept)),
             ("open_questions", .integer(outcome.openQuestionCount)),
         ]), subject: subject)
     }

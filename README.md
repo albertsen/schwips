@@ -16,10 +16,14 @@ So if you own three bottles of the same wine, you see a single wine entry with a
 
 ## 🔌 Connecting your agent
 
-Schwips has a built-in [MCP](https://modelcontextprotocol.io) server, so agents on the same Mac (Claude Code, Claude Desktop, Codex and others) can work with your cellar while Schwips is open. Set it up once:
+Schwips has a built-in [MCP](https://modelcontextprotocol.io) server, so agents on the same Mac (Claude Code, Claude Desktop, Codex and others) can work with your cellar while Schwips is open.
+
+The **setup guide** walks you through it: it turns the server on, asks which agent you use, shows the command or button for it, tells you when the agent has connected, and gives you sentences to try. It opens by itself on a fresh install; later you find it under **Help → Set Up Your Agent…**, in **Settings → MCP Server** (**Guide me through the setup…**) and on the empty cellar.
+
+To do it by hand:
 
 1. Open Schwips and **Settings → MCP Server**, and tick **MCP Server enabled**.
-2. Under **Connect an agent**: for Claude Desktop, click **Add to Claude Desktop…** and install the extension it shows you. For Claude Code or Codex, click **Copy** and paste the command into Terminal.
+2. Under **Connect an agent**: for Claude Desktop, click **Add to Claude Desktop…** and install the extension it shows you. For Claude Code or Codex, click the copy icon next to the command and paste it into Terminal.
 
 The server is off until you switch it on, and only programs on your Mac can reach it. While it is on, the sidebar says so. Both point to the copy of Schwips you are running, so add Schwips again if you move the app.
 
@@ -30,6 +34,10 @@ The server is off until you switch it on, and only programs on your Mac can reac
 3. **Look in the app.** A banner says what came in, and new wines are marked NEW. Filter, see what's ready to drink, and mark a bottle as drunk when you open it. Spotted a wrong detail? Double-click it and fix it, or tell your agent; ⌘Z undoes your own changes.
 
 Each detail on a wine remembers whether it came straight off the label or was researched, so you always know what's a printed fact versus your agent's best-informed guess.
+
+## 🚚 Coming from CellarTracker
+
+The last step of the setup guide has three buttons that download your bottles in stock, consumed bottles and tasting notes from your CellarTracker account, using the browser you are signed in with; Schwips never sees your account. Give the files to your agent. It brings over the bottles and drinking history, turns 100-point scores into stars and keeps your tasting notes in the wine's notes. Before it imports, it asks whether wines you already have are the same bottles or more of them, and whether to research what the export lacks. Stars and notes you already have are never overwritten.
 
 ## 🍽️ What goes with what
 
@@ -73,7 +81,7 @@ make install        # optional: copies it to /Applications
 open build/Schwips.app
 ```
 
-On first launch the cellar is empty; connect your agent as described above and ask it to import your label photos.
+On first launch the cellar is empty and the setup guide opens; connect your agent and ask it to import your label photos.
 
 ## 📋 Useful commands
 

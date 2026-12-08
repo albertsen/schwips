@@ -362,6 +362,33 @@ struct AgentImportTests {
         #expect(fixture.cellar.undoManager?.canUndo == false)
     }
 
+    @Test func theAnswerSaysWhichWinesKeptTheirOwn() async throws {
+        let fixture = try Fixture()
+        try fixture.sample()
+        let wine = #""wine":{"producer":"Diel","import_confidence":1,"rating":2,"user_notes":"Nett."}"#
+        let answer = try await fixture.answer("import_wines", #"{"bottles":[{"wine_number":1,\#(wine),"bottle":{}}]}"#)
+        let kept = try #require(answer["kept"]?.array)
+        #expect(kept.count == 1)
+        #expect(kept.first?["number"]?.int == 1)
+        #expect(kept.first?["link"]?.string == "schwips://wine/1")
+        #expect(kept.first?["fields"]?.array?.compactMap(\.string) == ["rating"])
+        #expect(try fixture.wine(1).rating == 4)
+        #expect(try fixture.wine(1).userNotes == "Nett.")
+
+        let message = try await fixture.failure(
+            "import_wines", #"{"bottles":[{"wine":{"producer":"A","import_confidence":1,"rating":6},"bottle":{}}]}"#
+        )
+        #expect(message == "Bottle 1: “rating” must be between 1 and 5.")
+        #expect(try fixture.cellar.wines().count == 4)
+    }
+
+    @Test func theImportSchemaTakesRatingAndNotes() throws {
+        let tool = try #require(AgentToolCatalog().tools.first { $0.name == "import_wines" })
+        let wine = tool.inputSchema["properties"]?["bottles"]?["items"]?["properties"]?["wine"]?["properties"]
+        #expect(wine?["rating"] != nil)
+        #expect(wine?["user_notes"] != nil)
+    }
+
     @Test func oneBadBottleAddsNothing() async throws {
         let fixture = try Fixture()
         let message = try await fixture.failure("import_wines", #"{"bottles":[\#(bottle("A")),\#(bottle(" ")),\#(bottle("C"))]}"#)
@@ -429,18 +456,6 @@ struct AgentPhotoPathTests {
 /// The guidance, in both languages: the test runner has no catalog, so German
 /// is read from the catalog file.
 struct AgentGuidanceTests {
-    private typealias JSON = [String: Any]
-
-    private func german(_ key: String) throws -> String {
-        let url = URL(fileURLWithPath: #filePath)
-            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-            .appending(path: "Resources/Localizable.xcstrings")
-        let root = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? JSON)
-        let entry = (root["strings"] as? [String: JSON])?[key]
-        let unit = ((entry?["localizations"] as? JSON)?["de"] as? JSON)?["stringUnit"] as? JSON
-        return try #require(unit?["value"] as? String, "\(key) has no German value")
-    }
-
     @Test func instructionsAndDescriptionsFitClaudeCodesLimit() throws {
         #expect(AgentMessages().instructions.count < 2048)
         #expect(try german("agent.instructions").count < 2048)
@@ -458,8 +473,25 @@ struct AgentGuidanceTests {
         for value in values {
             #expect(text.contains("\(value) = "), "\(value)")
         }
-        for key in ["grouping", "reading", "values", "designations", "grapes", "research", "sources", "matching", "importing"] {
+        for key in ["grouping", "reading", "values", "designations", "grapes", "research", "sources", "matching", "importing", "list"] {
             #expect(try german("guide.\(key)").count > 100)
         }
+    }
+
+    @Test func theListRulesCarryTheScoreTableAndTheTwoQuestions() throws {
+        let english = ImportGuide().text
+        let germanRules = try german("guide.list")
+        for text in [english, germanRules] {
+            for stars in ["95–100 = 5", "90–94 = 4", "85–89 = 3", "80–84 = 2"] {
+                #expect(text.contains(stars), "\(stars)")
+            }
+        }
+        #expect(english.contains("below 80 = 1"))
+        #expect(germanRules.contains("unter 80 = 1"))
+        // Same bottles or additional ones, and research or not.
+        #expect(english.contains("the same bottles or additional ones"))
+        #expect(english.contains("whether to research what the list lacks or to take it as it is"))
+        #expect(germanRules.contains("dieselben Flaschen oder zusätzliche"))
+        #expect(germanRules.contains("ob du recherchieren sollst"))
     }
 }

@@ -11,7 +11,7 @@ public struct ImportGuide: Sendable {
     }
 
     public var text: String {
-        [grouping, reading, values, designations, grapes, research, sources, matching, importing].joined(separator: "\n\n")
+        [grouping, reading, values, designations, grapes, research, sources, matching, importing, list].joined(separator: "\n\n")
     }
 
     private var grouping: String {
@@ -85,6 +85,20 @@ public struct ImportGuide: Sendable {
         String(localized: "guide.importing", defaultValue: """
         Importing
         Call import_wines with one entry per physical bottle; no separate approval is needed. Give each photo as the full path of an image file on this Mac; Schwips never moves or changes the files. The import is all or nothing: on an error, fix the named problem and call again. If a call ends without an answer, check with list_wines before you try again, or the bottles are added twice. Afterwards tell the user what was imported, with each wine’s link, the open questions and the values you are unsure of.
+        """, locale: locale)
+    }
+
+    /// For lists such as a CellarTracker export. Values are described by what
+    /// they mean, not by a service's column names.
+    private var list: String {
+        String(localized: "guide.list", defaultValue: """
+        Importing a list of wines
+        These rules are for a list instead of label photos, such as a CellarTracker export (files with the bottles in stock, the consumed bottles and the tasting notes, which belong together by the list’s own wine identifier). Where they differ from the rules above about prices, sources and research, they apply. Read the files completely; if umlauts or accents come out broken, read them as Windows-1252.
+        Before importing, ask the user two things. First: compare the list with list_wines (list all), name the wines that are already in the cellar and ask whether those are the same bottles or additional ones. Don’t import the same bottles again; offer to add their rating and notes with update_wine where the wine has none. Second: whether to research what the list lacks or to take it as it is.
+        One entry per physical bottle: status in_stock, consumed with the day it was drunk as consumed_date, or gifted for one given away. Leave out pending purchases and bottles that left the cellar another way (sold, broken, lost …) and tell the user which.
+        Values from the list are the user’s: mark them user in data_sources, and what you research research. import_confidence says how sure you are that you read the list right. Add no photos. Give days like 2026-11-23, whatever the list’s format. What was paid goes into purchase_price; fill current_value only from a current value the list names or from research the user asked for. Prices are in euros: if the list’s are in another currency, ask before converting them. Placeholder years such as 1001 (no vintage) or 9999 mean no value.
+        Scores and notes go in wine: rating and user_notes. Turn a 100-point score into stars: 95–100 = 5, 90–94 = 4, 85–89 = 3, 80–84 = 2, below 80 = 1; with several scores, take the newest. Put all the tasting notes of a wine into user_notes, newest first, each with its day and original score.
+        Send a large list in several calls of about 20 wines, each wine with all its bottles in one call. For a bottle with wine_number, give wine as well if there is a rating or notes (producer, import_confidence, rating, user_notes). The answer’s kept names wines that already had another rating or notes and kept them: ask the user before you change one with update_wine.
         """, locale: locale)
     }
 

@@ -10,6 +10,24 @@ public struct ImportOutcome: Equatable, Sendable {
     public var newWineNumbers: [Int] = []
     /// Numbers of existing wines that got a bottle, in order.
     public var matchedWineNumbers: [Int] = []
+    /// Wines whose rating or notes stayed because they differed from the
+    /// imported ones, in order.
+    public var kept: [Kept] = []
+
+    public struct Kept: Equatable, Sendable {
+        public var number: Int
+        /// `rating`, `user_notes` or both.
+        public var fields: [String]
+    }
+
+    mutating func keep(_ fields: [String], of number: Int) {
+        guard !fields.isEmpty else { return }
+        if let index = kept.firstIndex(where: { $0.number == number }) {
+            kept[index].fields += fields.filter { !kept[index].fields.contains($0) }
+        } else {
+            kept.append(Kept(number: number, fields: fields))
+        }
+    }
 }
 
 /// A photo shrunk for the store, with its file's name.
@@ -154,6 +172,10 @@ extension Cellar {
                 outcome.matchedWineNumbers.append(wine.number)
             }
 
+            if let values = item.wine {
+                outcome.keep(applyOwn(values, to: wine), of: wine.number)
+            }
+
             let bottle = Bottle()
             context.insert(bottle)
             bottle.wine = wine
@@ -210,6 +232,33 @@ extension Cellar {
         wine.signature = signature
         wine.createdAt = now
         wine.updatedAt = now
+    }
+
+    /// The rating and the user's notes, each only where the wine has none: an
+    /// import cannot be undone. Returns those that stayed although the import
+    /// had others.
+    private func applyOwn(_ values: ImportWine, to wine: Wine) -> [String] {
+        var kept: [String] = []
+        if let rating = values.rating {
+            if wine.rating == nil {
+                wine.rating = rating
+            } else if wine.rating != rating {
+                kept.append("rating")
+            }
+        }
+        let notes = values.userNotes?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !notes.isEmpty {
+            let existing = wine.userNotes?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            if existing.isEmpty {
+                wine.userNotes = notes
+                var sources = wine.dataSources
+                sources[WineField.userNotes.rawValue] = .user
+                wine.dataSources = sources
+            } else if existing != notes {
+                kept.append(WineField.userNotes.rawValue)
+            }
+        }
+        return kept
     }
 
     private func apply(_ values: ImportBottleData, to bottle: Bottle, now: Date) {
