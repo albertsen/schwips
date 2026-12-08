@@ -1,96 +1,103 @@
-# 🍷 Schwips
+<p align="center">
+  <img src="docs/icon.png" width="128" alt="Schwips icon: a glass of red wine">
+</p>
 
-Schwips is a **Mac app** that keeps track of your wine cellar: what you own, how many bottles of each, and when each one will be at its best to drink. To add a wine, you take a photo of its label and hand it to your AI agent; it reads the label, researches anything not printed on it, and adds the bottle to your inventory through Schwips's MCP server. Open the app to browse your collection, search, filter and sort it, and see what's ready to drink.
+<h1 align="center">Schwips</h1>
 
-> The app speaks English and German and follows your system language (in German you'll see "Im Bestand" for in stock, "Trinkreif jetzt" for ready to drink, and so on). There is no iPhone or iPad app yet, but Schwips is built so one can follow and share the same cellar.
+<p align="center">
+  A wine cellar app for the Mac that your AI assistant fills for you.<br>
+  <a href="https://github.com/albertsen/schwips/releases/latest"><b>Download</b></a> · free · macOS 27 · Apple silicon
+</p>
 
-![The Schwips window in German: the sidebar with the lists Im Bestand, Trinkreif, Getrunken and Alle Weine and the eight filters; the wines in stock, red and white, sorted by date added, each with its grapes, vintage, appellation, tags and bottle count; and the detail of Tenuta Trerose Palio della Rosa Riserva 2021 with its facts, description, notes, label photos and one bottle in stock.](docs/screenshot.png)
+![The Schwips window, here in German: lists and filters on the left, the wines in stock in the middle, and one wine with its facts, description, label photos and bottle on the right.](docs/screenshot.png)
 
-*Your cellar at a glance: the wines in stock on the left, one wine open with its facts, description, label photos and bottles.*
+## How it works
 
-## 🗂️ Wines and bottles
+Schwips keeps your cellar. It works with an AI app you use on your Mac, such as Claude Desktop, Claude Code or Codex, so-called *agents*.
 
-Schwips draws a clean line between a *wine* and a *bottle*, and that's what keeps your inventory tidy. A **wine** is the product: something like *2023 Diel Riesling Burg Layer Schlossberg*, with its producer, vintage, grape varieties, region and appellation, quality tier, and an estimated drinking window. A **bottle** is one physical unit of that wine sitting on your shelf.
+The two are connected through [MCP](https://modelcontextprotocol.io), a standard that lets an AI app use another program's functions. You write to the AI in plain language, the AI asks Schwips to look something up or change it, and you see the result in the Schwips window.
 
-So if you own three bottles of the same wine, you see a single wine entry with a count of 3. Drink one, mark it as drunk, and the count drops to 2 — while the wine itself stays on record, so you can always look up what it was, rate it, jot down a note, or reorder it later. One entry per wine, a live count of bottles behind it.
+**Adding a bottle**
 
-## 🔌 Connecting your agent
+1. You photograph the label (front, back, capsule, as many shots as you like) and put the photos on your Mac.
+2. You ask your AI app to import them.
+3. The AI gets Schwips's import rules, reads the labels, searches the web for what they don't say and checks whether you already have the wine.
+4. It sends the result to Schwips.
+5. Schwips checks the data, counts the bottle to a wine you have or creates a new one, keeps its own copy of the photos and shows you what came in.
 
-Schwips has a built-in [MCP](https://modelcontextprotocol.io) server, so agents on the same Mac (Claude Code, Claude Desktop, Codex and others) can work with your cellar while Schwips is open.
+The AI imports without asking you to confirm first, and tells you what it was unsure about. It can misread or find wrong information, so have a look: you can correct any detail by hand.
 
-The **setup guide** walks you through it: it turns the server on, asks which agent you use, shows the command or button for it, tells you when the agent has connected, and gives you sentences to try. It opens by itself on a fresh install; later you find it under **Help → Set Up Your Agent…**, in **Settings → MCP Server** (**Guide me through the setup…**) and on the empty cellar.
+**Who does what**
 
-To do it by hand:
+| Your AI app | Schwips |
+|---|---|
+| Reads the labels in your photos | Stores your wines, bottles and photos |
+| Researches drinking window, grape blend and price | Checks every import and spots wines you already have |
+| Recommends a wine for a dish, from what you have in stock | Shows what is in stock and what is ready to drink |
+| Makes the changes you ask for in words | Lets you search, filter, edit, rate and undo by hand |
 
-1. Open Schwips and **Settings → MCP Server**, and tick **MCP Server enabled**.
-2. Under **Connect an agent**: for Claude Desktop, click **Add to Claude Desktop…** and install the extension it shows you. For Claude Code or Codex, click the copy icon next to the command and paste it into Terminal.
+So besides importing, you can ask things like:
 
-The server is off until you switch it on, and only programs on your Mac can reach it. While it is on, the sidebar says so. Both point to the copy of Schwips you are running, so add Schwips again if you move the app.
+- *"Which wine goes with a salmon quiche?"*
+- *"I drank a bottle of the Riesling yesterday. Give it 4 stars."*
+- *"What should I drink soon?"*
 
-## 📸 How you use it, day to day
+You can browse and edit your cellar without any AI. New wines, though, only get in through your AI app, and Schwips has to be open while it works.
 
-1. **Take photos** of a new bottle's label — front, back, capsule, as many as you find useful. There's no fixed number and nothing to rename.
-2. **Ask your agent to import them**, giving it the files ("import the label photos on my Desktop"). It works out which photos belong to the same bottle, reads off the details, and researches anything the label doesn't spell out — the grape blend behind an appellation like "Chianti", a sensible drinking window, the current price. If it's a wine you already have, the count goes up; otherwise a new wine appears. Your files stay where they are.
-3. **Look in the app.** A banner says what came in, and new wines are marked NEW. Filter, see what's ready to drink, and mark a bottle as drunk when you open it. Spotted a wrong detail? Double-click it and fix it, or tell your agent; ⌘Z undoes your own changes.
+## Features
 
-Each detail on a wine remembers whether it came straight off the label or was researched, so you always know what's a printed fact versus your agent's best-informed guess.
+- **Bottle counting.** Three bottles of the same wine are one wine with a count of three. Mark one as drunk and the wine stays in your history.
+- **Drinking windows.** See at a glance what is ready to drink.
+- **Search, filters and sorting** by colour, grape, country, region, winery, price or rating.
+- **Your own record.** Star ratings, notes, label photos and the dates you drank each bottle. Each detail also records where it came from, such as the label or research.
+- **Moving from CellarTracker.** The setup guide downloads your bottles, history and tasting notes for your AI app to import.
 
-## 🚚 Coming from CellarTracker
+Schwips speaks English and German. Prices are in euros.
 
-The last step of the setup guide has three buttons that download your bottles in stock, consumed bottles and tasting notes from your CellarTracker account, using the browser you are signed in with; Schwips never sees your account. Give the files to your agent. It brings over the bottles and drinking history, turns 100-point scores into stars and keeps your tasting notes in the wine's notes. Before it imports, it asks whether wines you already have are the same bottles or more of them, and whether to research what the export lacks. Stars and notes you already have are never overwritten.
+## What you need
 
-## 🍽️ What goes with what
+- A Mac with Apple silicon and **macOS 27** or later
+- To add wines and get recommendations, an AI app that can use local MCP servers, such as Claude Desktop, [Claude Code](https://claude.com/claude-code) or Codex. You need your own account for it; its costs are separate from Schwips. For research it has to be able to search the web.
 
-Not sure which bottle to open? **Ask your agent** and describe the dish or occasion — "Lachsquiche", "pasta amatriciana", "Grillabend mit Freunden". It reads your bottles in stock, reasons about the pairing (acidity, tannin, sweetness, body — not just a keyword match on a pairing field), and recommends one to three wines with a short rationale, bottle counts, and a `schwips://` link that opens each wine in the app. Your own notes on a wine ("too young", "great with asparagus") count too.
+## Installation
 
-## 🤖 What else an agent can do
+1. Download `Schwips-<version>.dmg` from the [latest release](https://github.com/albertsen/schwips/releases/latest).
+2. Open it and drag **Schwips** onto **Applications**.
+3. Start Schwips from Applications, not from the disk image.
 
-Everything you can do with the cellar in the window — and more: delete a wine, correct grapes and other imported facts, and add or remove photos. An agent's changes are not on Edit → Undo, so agents are told to ask before they delete anything.
+On first launch a setup guide opens and connects your AI app:
 
-## 🍇 What it tracks for you
+- **Claude Desktop:** click **Add to Claude Desktop…** and install the extension.
+- **Claude Code or Codex:** copy the command shown and run it in Terminal.
 
-- **Bottle-level inventory** — how many of each wine you currently have in stock, always up to date as you add and drink.
-- **Photo-driven adding** — your agent reads producer, vintage, grapes, region, appellation, and quality classification from the label, and fills in the rest with web research.
-- **Smart matching** — when a new bottle is one you already own (same producer, vintage, vineyard, grapes, and so on), Schwips recognizes it and increments the count.
-- **Drinking windows** — each wine gets an estimated window based on its quality tier. A simple Gutswein is ready to enjoy soon after release, while a Großes Gewächs or grand-cru-style wine wants years to come into its own. Each wine is flagged **Ready to Drink** or **Not Ready Yet**, and the Ready to Drink list shows only what's ready now.
-- **Lists, search, filters, sorting** — In Stock, Ready to Drink, Drunk and All Wines; search by name, grape, region or food pairing; filter by colour, type, grape, country, region, winery, price or rating; sort by winery, vintage, price, rating, drinking window or date added.
-- **Ratings, notes and history** — rate a wine with one to five stars, keep your own notes on it, and see when you drank each bottle.
-- **Label photos** — every bottle's label photos stay with the wine; click one to see it large.
-- **Pairing recommendations** — your agent suggests wines from your own stock for a given dish or occasion, with reasoning and links.
+Then import your first bottle:
 
-## 💻 System requirements
+- **Claude Code or Codex:** *"Import the label photos in ~/Desktop/Wine."*
+- **Claude Desktop** needs the files' paths: write *"Import these label photos:"*, select the photos in Finder, press **⌥⌘C** and paste.
 
-- **To run it:** a Mac with Apple silicon on **macOS 27** or later. Your cellar stays on that Mac; there's no iCloud sync yet.
-- **To add bottles and get recommendations:** an agent that can use local MCP servers, such as [Claude Code](https://claude.com/claude-code), Claude Desktop or Codex.
-- **To build it:** **Xcode 27.2** (Swift 6.4) and an Apple Development signing certificate, which Xcode creates for your Apple account under *Settings › Accounts*. There's no download; you build the app yourself.
-- **Disk space:** label photos are stored shrunk to about 0.8 MB each, so a cellar of 50 wines with a few photos per wine takes around 100 MB.
+You find the guide again under **Help → Set Up Your Agent…**
 
-## 🛠️ Tech stack
+Schwips doesn't check for updates. To update, replace the app in Applications with a newer download; your cellar stays. If you move the app, connect your AI app again.
 
-Schwips is a native **SwiftUI** app for macOS 27, written in Swift 6 with **SwiftData** as its store, structured so iCloud sync and an iOS app can be added later. The MCP server is part of the app; there are no third-party dependencies, and only your agent is needed for importing and recommending.
+## Your data
 
-## 🚀 Installing
+Your cellar is stored on your Mac; there is no account and no sync. The connection for AI apps is off until you turn it on, and only programs on your Mac can reach it. Your label photos and whatever the AI reads from your cellar go to that AI's provider, like anything else you give it.
 
-See the system requirements above.
+The AI can also edit and delete. Its changes are not covered by Edit → Undo, so Schwips tells it to ask you before removing anything.
+
+## Building from source
+
+You need Xcode 27.2 and an Apple Development certificate.
 
 ```sh
-git clone <this-repo>
+git clone https://github.com/albertsen/schwips.git
 cd schwips/app
-make app            # builds build/Schwips.app
-make install        # optional: copies it to /Applications
-open build/Schwips.app
+make app        # builds build/Schwips.app
+make test
 ```
 
-On first launch the cellar is empty and the setup guide opens; connect your agent and ask it to import your label photos.
+Schwips is written in Swift with SwiftUI and SwiftData, without third-party dependencies. [AGENTS.md](AGENTS.md) describes the code and the other `make` targets.
 
-## 📋 Useful commands
+## License
 
-Run these in `app/`:
-
-| Command | What it does |
-|---|---|
-| `make app` | Build and sign `build/Schwips.app` |
-| `make install` | Copy the app to `/Applications` |
-| `make test` | Run the tests |
-| `make strings` | Collect new texts into the English/German string catalog |
-| `make icon` | Redraw the app icon |
+[MIT](LICENSE)

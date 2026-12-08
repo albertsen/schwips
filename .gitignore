@@ -9,3 +9,6 @@ build/
 runtime
 
 .vscode
+
+# Local scratch files (certificates and the like), never published
+temp/

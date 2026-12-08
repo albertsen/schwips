@@ -20,11 +20,26 @@ Toolchain: Xcode 27.2, Swift 6.4.2, macOS 27 SDK. In `app/`:
 |---|---|
 | `make app` | `build/Schwips.app` with `schwips-mcp` inside: sandboxed, hardened runtime, signed with "Apple Development" (team `3PT9KVM9AJ`), no provisioning profile (no restricted entitlement yet) |
 | `make install` | Copies it to `/Applications/Schwips.app`. Only on the user's request |
+| `make release` | `build/release/Schwips-<version>.dmg`, the download (see Releases). Only on the user's request |
 | `make test` / `swift test` | The core tests, including the catalog test |
 | `make strings` | Syncs the texts the compiler finds into `Resources/Localizable.xcstrings`; new keys need English and German values |
 | `make icon` | Redraws `Resources/AppIcon.icns` |
 
 Bundle id `de.juergenalbertsen.schwips`. The store is `~/Library/Containers/de.juergenalbertsen.schwips/Data/Library/Application Support/Schwips/Schwips.store` (photos in its external storage). `$SCHWIPS_HOME` moves the store to a scratch folder; the user tests on the real store, so agents never start the app on it. `$SCHWIPS_MCP_PORT` moves the agent connection off port 47824.
+
+## Releases
+
+Schwips is public and MIT-licensed; people download a DMG from the releases of `albertsen/schwips`. Releasing and publishing happen only on the user's request.
+
+1. Raise `CFBundleShortVersionString` and `CFBundleVersion` in `app/Resources/Info.plist`.
+2. `make release` signs with "Developer ID Application" (team `3PT9KVM9AJ`), strips debug symbols, notarizes with the keychain profile `Schwips` (capital S) and staples. It deletes `build/release` first. If the wait for Apple is interrupted, don't rebuild: ask with `xcrun notarytool info <id> --keychain-profile Schwips` (`history` lists the ids) and, once `Accepted`, `xcrun stapler staple` that DMG.
+3. The user tests the DMG by hand.
+4. `gh release create v<version>` with the DMG. Not as a pre-release: the README links to `releases/latest`.
+
+- Other people's cellars are on released schemas: a released one is never edited, and each change migrates.
+- The minimum stays macOS 27, Apple silicon only (decided by the user). The code also compiled for 15 and 26 in December 2026, untested there; with a lower deployment target SwiftPM recorded it as the SDK version too.
+- No update check in the app, and prices are in euros only.
+- `README.md` is for users and says what the app does and what the AI app does; keep it short and true when features or requirements change. Its pictures are `docs/screenshot.png` and `docs/icon.png` (a rounded 256 px copy of the app icon, which `make icon` does not redraw).
 
 ## The MCP server
 
