@@ -59,7 +59,7 @@ public enum Closure: String, CaseIterable, Codable, Sendable {
     }
 }
 
-/// The web app's values, so `sqlite3` queries read the same words.
+/// The web app's values, as stored since the copy; agents pass them too.
 public enum BottleStatus: String, CaseIterable, Codable, Sendable {
     case inStock = "in_stock"
     case consumed

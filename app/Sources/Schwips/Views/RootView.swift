@@ -70,9 +70,6 @@ struct RootView: View {
         ) {
             Button("OK") { app.unknownWineNumber = nil }
         }
-        .sheet(isPresented: Binding(get: { app.showsWelcome }, set: { app.showsWelcome = $0 })) {
-            WelcomeSheet()
-        }
         .focusedSceneValue(\.windowModel, model)
         .focusedSceneValue(\.selectedWine, selected)
         .frame(minWidth: 960, minHeight: 600)

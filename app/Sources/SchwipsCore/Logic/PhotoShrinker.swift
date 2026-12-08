@@ -7,6 +7,7 @@ import UniformTypeIdentifiers
 public enum PhotoShrinker {
     public static let maxPixelSize = 2400
     public static let thumbnailPixelSize = 240
+    public static let previewPixelSize = 1600
 
     public struct Result: Sendable {
         public let image: Data
@@ -27,6 +28,18 @@ public enum PhotoShrinker {
             image: try jpeg(source, maxPixelSize: maxPixelSize, quality: 0.85),
             thumbnail: try jpeg(source, maxPixelSize: thumbnailPixelSize, quality: 0.8)
         )
+    }
+
+    /// A smaller JPEG for an agent: at most 1600 px, and small enough that the
+    /// encoded answer stays under a client's 1 MB limit.
+    @concurrent
+    public static func preview(_ data: Data) async throws -> Data {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { throw UnreadableImage() }
+        var result = try jpeg(source, maxPixelSize: previewPixelSize, quality: 0.8)
+        for quality in [0.6, 0.4] where result.count > 700_000 {
+            result = try jpeg(source, maxPixelSize: previewPixelSize, quality: quality)
+        }
+        return result
     }
 
     private static func jpeg(_ source: CGImageSource, maxPixelSize: Int, quality: Double) throws -> Data {

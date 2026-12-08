@@ -3,8 +3,7 @@ import SchwipsCore
 
 /// No wines at all: how bottles arrive.
 struct EmptyCellarView: View {
-    @Environment(AppState.self) private var app
-    @Environment(\.openURL) private var openURL
+    @Environment(\.agentsLine) private var line
 
     var body: some View {
         ContentUnavailableView {
@@ -14,13 +13,9 @@ struct EmptyCellarView: View {
                 Image(systemName: "wineglass").foregroundStyle(Theme.accent)
             }
         } description: {
-            Text("Put label photos in incoming/ and run /import-wines in Claude Code. New bottles appear here by themselves.")
+            Text("Switch on the MCP server, connect your agent and ask it to import your label photos. New bottles appear here by themselves.")
         } actions: {
-            if let incoming = app.folder.incoming {
-                Button("Show Incoming Folder") { openURL(incoming) }
-            } else {
-                Button("Choose Folder…") { app.showsWelcome = true }
-            }
+            Button("Open Settings…") { line.openSettings() }
         }
     }
 }

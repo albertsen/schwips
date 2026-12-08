@@ -4,11 +4,6 @@ import SchwipsCore
 /// The texts a wine shows in several places.
 @MainActor
 enum WineText {
-    /// "Diel Eierfels 2023".
-    static func fullName(_ wine: Wine) -> String {
-        [wine.producer, wine.name, wine.vintage.map(String.init)].compactMap { $0 }.joined(separator: " ")
-    }
-
     /// "2023", or "NV" / "o. J." without a vintage.
     static func vintage(_ wine: Wine) -> String {
         wine.vintage.map(String.init) ?? String(localized: "NV", comment: "no vintage")

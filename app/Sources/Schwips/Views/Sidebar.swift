@@ -7,7 +7,6 @@ struct Sidebar: View {
     @Bindable var model: WindowModel
     let wines: [Wine]
     let query: CellarQuery
-    @Environment(AppState.self) private var app
 
     var body: some View {
         List(selection: Binding(get: { model.list }, set: { if let list = $0 { model.list = list } })) {
@@ -51,10 +50,13 @@ struct Sidebar: View {
         }
         .listStyle(.sidebar)
         .safeAreaInset(edge: .bottom) {
-            ImportStatusLine()
-                .padding(.horizontal, 16)
-                .padding(.vertical, 8)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: .leading, spacing: 6) {
+                ImportStatusLine()
+                AgentStatusLine()
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
@@ -132,38 +134,48 @@ private struct FilterPicker: View {
     }
 }
 
-/// "Last import 21 Nov, 14:02", or the missing folder in red.
+/// "Last import 21 Nov, 14:02". A click opens Settings.
 private struct ImportStatusLine: View {
-    @Environment(AppState.self) private var app
+    @Environment(\.agentsLine) private var line
     @Environment(\.locale) private var locale
     @Query(filter: #Predicate<ImportRecord> { $0.statusRaw == "imported" }, sort: \ImportRecord.finishedAt, order: .reverse)
     private var imports: [ImportRecord]
-    #if os(macOS)
-    @Environment(\.openSettings) private var openSettings
-    #endif
 
     var body: some View {
         Button {
-            #if os(macOS)
-            openSettings()
-            #endif
+            line.openSettings()
         } label: {
-            switch app.folder.state {
-            case .missing:
-                Label("Import folder not found", systemImage: "exclamationmark.circle")
-                    .foregroundStyle(Theme.error)
-            case .none:
-                Text("No import folder chosen").foregroundStyle(.secondary)
-            case .found:
-                if let last = imports.first {
-                    Text("Last import \(CellarFormatting(locale: locale).dayAndTime(last.finishedAt))")
-                        .foregroundStyle(.secondary)
-                } else {
-                    Text("No imports yet").foregroundStyle(.secondary)
-                }
+            if let last = imports.first {
+                Text("Last import \(CellarFormatting(locale: locale).dayAndTime(last.finishedAt))")
+            } else {
+                Text("No imports yet")
             }
         }
         .buttonStyle(.plain)
+        .foregroundStyle(.secondary)
         .font(.caption)
+    }
+}
+
+/// "MCP Server enabled (1)" while the server is on. It says only that the server
+/// is on, never what agents do. A click opens Settings.
+private struct AgentStatusLine: View {
+    @Environment(\.agentsLine) private var line
+
+    var body: some View {
+        if line.isOn {
+            Button {
+                line.openSettings()
+            } label: {
+                Label {
+                    Text("MCP Server enabled (\(line.connected))").foregroundStyle(.secondary)
+                } icon: {
+                    Image(systemName: "powerplug").foregroundStyle(Theme.accent)
+                }
+            }
+            .buttonStyle(.plain)
+            .font(.caption)
+            .accessibilityHint(Text("Opens the MCP Server settings"))
+        }
     }
 }

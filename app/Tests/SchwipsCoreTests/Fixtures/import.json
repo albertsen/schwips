@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-21T14:16:47Z",
   "bottles": [
     {
-      "photos": ["IMG_5629.jpeg", "IMG_5630.jpeg"],
-      "dedup": { "action": "new_wine" },
-      "confidence": 0.75,
+      "photos": [
+        "~/Desktop/IMG_5629.jpeg",
+        "~/Desktop/IMG_5630.jpeg"
+      ],
       "open_questions": [
         "Rebsorte (100 % Sangiovese) aus Appellation Brunello di Montalcino abgeleitet, nicht vom Etikett.",
         "Adagio ist eine Handelsmarke (Abfüller-Code ICQRF 9651/SI), der eigentliche Erzeuger steht nicht auf dem Etikett.",
@@ -63,7 +63,12 @@
         },
         "import_confidence": 0.75,
         "grapes": [
-          { "canonical": "Sangiovese", "label_name": null, "color": "red", "percentage": 100 }
+          {
+            "canonical": "Sangiovese",
+            "label_name": null,
+            "color": "red",
+            "percentage": 100
+          }
         ]
       },
       "bottle": {
@@ -79,9 +84,10 @@
       }
     },
     {
-      "photos": ["IMG_5631.jpeg", "IMG_5632.jpeg"],
-      "dedup": { "action": "new_wine" },
-      "confidence": 0.75,
+      "photos": [
+        "~/Desktop/IMG_5631.jpeg",
+        "~/Desktop/IMG_5632.jpeg"
+      ],
       "open_questions": [
         "Rebsorten (Corvina, Rondinella) aus Händlerangabe/Appellation abgeleitet, nicht vom Etikett; Anteile unbekannt (laut DOCG ist auch Corvinone zulässig).",
         "Erzeuger: Etikett nennt vorne „Famiglia Cielo“, hinten Abfüller „Cielo e Terra S.p.A.“ — als Erzeuger „Cielo e Terra“ übernommen."
@@ -145,8 +151,18 @@
         },
         "import_confidence": 0.75,
         "grapes": [
-          { "canonical": "Corvina", "label_name": null, "color": "red", "percentage": null },
-          { "canonical": "Rondinella", "label_name": null, "color": "red", "percentage": null }
+          {
+            "canonical": "Corvina",
+            "label_name": null,
+            "color": "red",
+            "percentage": null
+          },
+          {
+            "canonical": "Rondinella",
+            "label_name": null,
+            "color": "red",
+            "percentage": null
+          }
         ]
       },
       "bottle": {
@@ -162,9 +178,10 @@
       }
     },
     {
-      "photos": ["IMG_5633.jpeg", "IMG_5634.jpeg"],
-      "dedup": { "action": "new_wine" },
-      "confidence": 0.8,
+      "photos": [
+        "~/Desktop/IMG_5633.jpeg",
+        "~/Desktop/IMG_5634.jpeg"
+      ],
       "open_questions": [
         "Rebsorte (100 % Nebbiolo) aus Appellation Barolo abgeleitet, nicht vom Etikett.",
         "Preis nur aus US-Durchschnitt (Wine-Searcher, ca. 28–31 USD) geschätzt."
@@ -223,7 +240,12 @@
         },
         "import_confidence": 0.8,
         "grapes": [
-          { "canonical": "Nebbiolo", "label_name": null, "color": "red", "percentage": 100 }
+          {
+            "canonical": "Nebbiolo",
+            "label_name": null,
+            "color": "red",
+            "percentage": 100
+          }
         ]
       },
       "bottle": {
@@ -239,9 +261,10 @@
       }
     },
     {
-      "photos": ["IMG_5635.jpeg", "IMG_5636.jpeg"],
-      "dedup": { "action": "new_wine" },
-      "confidence": 0.7,
+      "photos": [
+        "~/Desktop/IMG_5635.jpeg",
+        "~/Desktop/IMG_5636.jpeg"
+      ],
       "open_questions": [
         "Rebsorten nicht auf dem Etikett; laut Händlern Merlot 60 % / Cabernet Sauvignon 40 % (ältere Jahrgänge teils 50/50) — bitte ggf. prüfen.",
         "Kein belastbarer Preis für Jahrgang 2024 gefunden — current_value leer gelassen."
@@ -301,8 +324,18 @@
         },
         "import_confidence": 0.7,
         "grapes": [
-          { "canonical": "Merlot", "label_name": null, "color": "red", "percentage": 60 },
-          { "canonical": "Cabernet Sauvignon", "label_name": null, "color": "red", "percentage": 40 }
+          {
+            "canonical": "Merlot",
+            "label_name": null,
+            "color": "red",
+            "percentage": 60
+          },
+          {
+            "canonical": "Cabernet Sauvignon",
+            "label_name": null,
+            "color": "red",
+            "percentage": 40
+          }
         ]
       },
       "bottle": {
@@ -318,9 +351,10 @@
       }
     },
     {
-      "photos": ["IMG_5637.jpeg", "IMG_5638.jpeg"],
-      "dedup": { "action": "new_wine" },
-      "confidence": 0.8,
+      "photos": [
+        "~/Desktop/IMG_5637.jpeg",
+        "~/Desktop/IMG_5638.jpeg"
+      ],
       "open_questions": [
         "Rebsorte (Sangiovese) aus Appellation Chianti Classico/Händlerangaben abgeleitet, nicht vom Etikett; Anteil unbekannt (DOCG: mind. 80 %).",
         "Preis aus UK-Handel (Eurowines, 15,98 GBP) umgerechnet — kein deutscher Händlerpreis gefunden."
@@ -380,7 +414,12 @@
         },
         "import_confidence": 0.8,
         "grapes": [
-          { "canonical": "Sangiovese", "label_name": null, "color": "red", "percentage": null }
+          {
+            "canonical": "Sangiovese",
+            "label_name": null,
+            "color": "red",
+            "percentage": null
+          }
         ]
       },
       "bottle": {
@@ -396,9 +435,10 @@
       }
     },
     {
-      "photos": ["IMG_5639.jpeg", "IMG_5640.jpeg"],
-      "dedup": { "action": "new_wine" },
-      "confidence": 0.7,
+      "photos": [
+        "~/Desktop/IMG_5639.jpeg",
+        "~/Desktop/IMG_5640.jpeg"
+      ],
       "open_questions": [
         "Rebsorten nicht auf dem Etikett; Quellen widersprüchlich — überwiegend Sangiovese (Prugnolo Gentile) mit kleinen Anteilen Cabernet Sauvignon und Petit Verdot angenommen, Anteile unbekannt.",
         "Preis aus Schweizer Handel (vicampo.ch, 21,90 CHF) umgerechnet."
@@ -458,9 +498,24 @@
         },
         "import_confidence": 0.7,
         "grapes": [
-          { "canonical": "Sangiovese", "label_name": null, "color": "red", "percentage": null },
-          { "canonical": "Cabernet Sauvignon", "label_name": null, "color": "red", "percentage": null },
-          { "canonical": "Petit Verdot", "label_name": null, "color": "red", "percentage": null }
+          {
+            "canonical": "Sangiovese",
+            "label_name": null,
+            "color": "red",
+            "percentage": null
+          },
+          {
+            "canonical": "Cabernet Sauvignon",
+            "label_name": null,
+            "color": "red",
+            "percentage": null
+          },
+          {
+            "canonical": "Petit Verdot",
+            "label_name": null,
+            "color": "red",
+            "percentage": null
+          }
         ]
       },
       "bottle": {

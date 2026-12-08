@@ -30,7 +30,6 @@ struct CellarSnapshot: Equatable, Sendable {
         var closureRaw: String?
         var dataSourcesJSON: String?
         var rating: Int?
-        var signature: String
         var updatedAt: Date
 
         init(_ wine: Wine) {
@@ -55,34 +54,52 @@ struct CellarSnapshot: Equatable, Sendable {
             closureRaw = wine.closureRaw
             dataSourcesJSON = wine.dataSourcesJSON
             rating = wine.rating
-            signature = wine.signature
             updatedAt = wine.updatedAt
         }
 
-        func apply(to wine: Wine) {
-            wine.producer = producer
-            wine.name = name
-            wine.vintage = vintage
-            wine.wineTypeRaw = wineTypeRaw
-            wine.colorRaw = colorRaw
-            wine.sweetnessRaw = sweetnessRaw
-            wine.qualityLevel = qualityLevel
-            wine.region = region
-            wine.country = country
-            wine.appellation = appellation
-            wine.vineyard = vineyard
-            wine.abv = abv
-            wine.drinkFrom = drinkFrom
-            wine.drinkUntil = drinkUntil
-            wine.notes = notes
-            wine.userNotes = userNotes
-            wine.foodPairing = foodPairing
-            wine.servingTemp = servingTemp
-            wine.closureRaw = closureRaw
-            wine.dataSourcesJSON = dataSourcesJSON
-            wine.rating = rating
-            wine.signature = signature
-            wine.updatedAt = updatedAt
+        /// Writes the values that differ between `from` and this record, and
+        /// leaves every other value of `wine` as it is now.
+        func apply(changesSince from: WineRecord, to wine: Wine) {
+            let write = Writer(from: from, to: self, model: wine)
+            write(\.producer, \.producer)
+            write(\.name, \.name)
+            write(\.vintage, \.vintage)
+            write(\.wineTypeRaw, \.wineTypeRaw)
+            write(\.colorRaw, \.colorRaw)
+            write(\.sweetnessRaw, \.sweetnessRaw)
+            write(\.qualityLevel, \.qualityLevel)
+            write(\.region, \.region)
+            write(\.country, \.country)
+            write(\.appellation, \.appellation)
+            write(\.vineyard, \.vineyard)
+            write(\.abv, \.abv)
+            write(\.drinkFrom, \.drinkFrom)
+            write(\.drinkUntil, \.drinkUntil)
+            write(\.notes, \.notes)
+            write(\.userNotes, \.userNotes)
+            write(\.foodPairing, \.foodPairing)
+            write(\.servingTemp, \.servingTemp)
+            write(\.closureRaw, \.closureRaw)
+            write(\.rating, \.rating)
+            applyProvenance(changesSince: from, to: wine)
+            write.unlessChangedSince(\.updatedAt, \.updatedAt)
+        }
+
+        /// The provenance map is written back key by key, so a source recorded
+        /// for another field since then stays.
+        private func applyProvenance(changesSince from: WineRecord, to wine: Wine) {
+            guard dataSourcesJSON != from.dataSourcesJSON else { return }
+            let old = Provenance.map(from.dataSourcesJSON)
+            let new = Provenance.map(dataSourcesJSON)
+            var sources = wine.dataSources
+            for key in Set(old.keys).union(new.keys) where old[key] != new[key] {
+                sources[key] = new[key]
+            }
+            if sources.isEmpty {
+                wine.dataSourcesJSON = nil
+            } else {
+                wine.dataSources = sources
+            }
         }
     }
 
@@ -115,6 +132,7 @@ struct CellarSnapshot: Equatable, Sendable {
             updatedAt = bottle.updatedAt
         }
 
+        /// Writes every value, for a bottle that is created again.
         func apply(to bottle: Bottle) {
             bottle.sizeML = sizeML
             bottle.location = location
@@ -127,6 +145,22 @@ struct CellarSnapshot: Equatable, Sendable {
             bottle.personalRating = personalRating
             bottle.createdAt = createdAt
             bottle.updatedAt = updatedAt
+        }
+
+        /// Writes the values that differ between `from` and this record.
+        func apply(changesSince from: BottleRecord, to bottle: Bottle) {
+            let write = Writer(from: from, to: self, model: bottle)
+            write(\.sizeML, \.sizeML)
+            write(\.location, \.location)
+            write(\.purchaseDate, \.purchaseDate)
+            write(\.purchasePrice, \.purchasePrice)
+            write(\.vendor, \.vendor)
+            write(\.price, \.price)
+            write(\.statusRaw, \.statusRaw)
+            write(\.drunkOn, \.drunkOn)
+            write(\.personalRating, \.personalRating)
+            write(\.createdAt, \.createdAt)
+            write.unlessChangedSince(\.updatedAt, \.updatedAt)
         }
     }
 
@@ -142,24 +176,58 @@ struct CellarSnapshot: Equatable, Sendable {
 
 }
 
-/// What one action changed, as the values to write: wines whose fields
-/// differ, bottles to recreate, bottles to delete and bottles to update. Only
-/// these are touched, so anything that changed meanwhile (an import, another
-/// action) survives an undo.
+/// Writes single values of a record to its model object.
+private struct Writer<Record, Model: AnyObject> {
+    let from: Record
+    let to: Record
+    let model: Model
+
+    func callAsFunction<Value: Equatable>(
+        _ value: KeyPath<Record, Value>, _ property: ReferenceWritableKeyPath<Model, Value>
+    ) {
+        if from[keyPath: value] != to[keyPath: value] { model[keyPath: property] = to[keyPath: value] }
+    }
+
+    /// For the change date: a later change keeps its own.
+    func unlessChangedSince<Value: Equatable>(
+        _ value: KeyPath<Record, Value>, _ property: ReferenceWritableKeyPath<Model, Value>
+    ) {
+        if model[keyPath: property] == from[keyPath: value] { self(value, property) }
+    }
+}
+
+extension Provenance {
+    /// The stored provenance map, as `Wine.dataSources` reads it.
+    fileprivate static func map(_ json: String?) -> [String: Provenance] {
+        guard let data = json?.data(using: .utf8),
+              let raw = try? JSONDecoder().decode([String: String].self, from: data) else { return [:] }
+        return raw.compactMapValues(Provenance.init(rawValue:))
+    }
+}
+
+/// What one action changed: the wines and bottles whose values differ (with
+/// both sides), bottles to recreate and bottles to delete. Only the values the
+/// action changed are written, so anything that changed meanwhile (an import,
+/// an agent, another action) survives an undo, also on the same wine or bottle.
 struct CellarDiff: Sendable {
-    var wines: [UUID: CellarSnapshot.WineRecord] = [:]
+    struct Change<Record: Equatable & Sendable>: Sendable {
+        var from: Record
+        var to: Record
+    }
+
+    var wines: [UUID: Change<CellarSnapshot.WineRecord>] = [:]
     var insertBottles: [UUID: CellarSnapshot.BottleRecord] = [:]
     var deleteBottles: Set<UUID> = []
-    var updateBottles: [UUID: CellarSnapshot.BottleRecord] = [:]
+    var updateBottles: [UUID: Change<CellarSnapshot.BottleRecord>] = [:]
 
     /// The change that turns `from` into `to`.
     init(from: CellarSnapshot, to: CellarSnapshot) {
-        for (id, record) in to.wines where from.wines[id] != nil && from.wines[id] != record {
-            wines[id] = record
+        for (id, record) in to.wines {
+            if let old = from.wines[id], old != record { wines[id] = Change(from: old, to: record) }
         }
         for (id, record) in to.bottles {
             if let old = from.bottles[id] {
-                if old != record { updateBottles[id] = record }
+                if old != record { updateBottles[id] = Change(from: old, to: record) }
             } else {
                 insertBottles[id] = record
             }
@@ -171,24 +239,34 @@ struct CellarDiff: Sendable {
         wines.isEmpty && insertBottles.isEmpty && deleteBottles.isEmpty && updateBottles.isEmpty
     }
 
+    /// Writes the change and returns the deleted bottles as they were, so the
+    /// opposite step recreates them with whatever changed them since.
     @MainActor
-    func apply(to context: ModelContext) {
+    @discardableResult
+    func apply(to context: ModelContext) -> [UUID: CellarSnapshot.BottleRecord] {
         let wines = Dictionary(
             ((try? context.fetch(FetchDescriptor<Wine>())) ?? []).map { ($0.id, $0) },
             uniquingKeysWith: { first, _ in first }
         )
-        for (id, record) in self.wines {
-            if let wine = wines[id] { record.apply(to: wine) }
+        for (id, change) in self.wines {
+            guard let wine = wines[id] else { continue }
+            change.to.apply(changesSince: change.from, to: wine)
+            // The match key follows from the values, some of which may have
+            // changed since the action.
+            wine.signature = Signature.compute(wine.signatureInput)
         }
         let bottles = Dictionary(
             ((try? context.fetch(FetchDescriptor<Bottle>())) ?? []).map { ($0.id, $0) },
             uniquingKeysWith: { first, _ in first }
         )
-        for (id, record) in updateBottles {
-            if let bottle = bottles[id] { record.apply(to: bottle) }
+        for (id, change) in updateBottles {
+            if let bottle = bottles[id] { change.to.apply(changesSince: change.from, to: bottle) }
         }
+        var deleted: [UUID: CellarSnapshot.BottleRecord] = [:]
         for id in deleteBottles {
-            if let bottle = bottles[id] { context.delete(bottle) }
+            guard let bottle = bottles[id] else { continue }
+            deleted[id] = CellarSnapshot.BottleRecord(bottle)
+            context.delete(bottle)
         }
         for (id, record) in insertBottles where bottles[id] == nil {
             guard let wineID = record.wineID, let wine = wines[wineID] else { continue }
@@ -197,5 +275,6 @@ struct CellarDiff: Sendable {
             context.insert(bottle)
             record.apply(to: bottle)
         }
+        return deleted
     }
 }

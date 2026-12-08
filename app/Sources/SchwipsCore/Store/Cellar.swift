@@ -51,7 +51,10 @@ public struct Cellar {
         manager.registerUndo(withTarget: context) { [weak manager] context in
             MainActor.assumeIsolated {
                 let cellar = Cellar(context: context, undoManager: manager)
-                undo.apply(to: context)
+                var redo = redo
+                for (id, record) in undo.apply(to: context) where redo.insertBottles[id] != nil {
+                    redo.insertBottles[id] = record
+                }
                 do {
                     try cellar.save()
                 } catch {
@@ -81,11 +84,14 @@ public struct Cellar {
         return try context.fetch(descriptor).first
     }
 
-    /// The next free wine number: one above the highest.
+    /// The next free wine number: one above the highest of any wine, also of a
+    /// deleted one, which the ledger remembers.
     public func nextWineNumber() throws -> Int {
         var descriptor = FetchDescriptor<Wine>(sortBy: [SortDescriptor(\.number, order: .reverse)])
         descriptor.fetchLimit = 1
-        return (try context.fetch(descriptor).first?.number ?? 0) + 1
+        let highest = try context.fetch(descriptor).first?.number ?? 0
+        let recorded = try importRecords().flatMap { $0.newNumbers + $0.matchedNumbers }.max() ?? 0
+        return max(highest, recorded) + 1
     }
 
     public func isEmpty() throws -> Bool {

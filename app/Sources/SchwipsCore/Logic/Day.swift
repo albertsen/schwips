@@ -21,6 +21,18 @@ public enum Day {
         return calendar.date(from: components)
     }
 
+    /// "2026-11-14" and nothing else, naming a day that exists.
+    public static func parse(day text: String, calendar: Calendar = .current) -> Date? {
+        guard let date = parse(iso: text, calendar: calendar), iso(date, calendar: calendar) == text else { return nil }
+        return date
+    }
+
+    /// The day as "2026-11-14".
+    public static func iso(_ date: Date, calendar: Calendar = .current) -> String {
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+    }
+
     public static func isAfterToday(_ date: Date, now: Date = .now, calendar: Calendar = .current) -> Bool {
         calendar.startOfDay(for: date) > calendar.startOfDay(for: now)
     }

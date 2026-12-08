@@ -21,6 +21,13 @@ extension Wine {
         set { closureRaw = newValue?.rawValue }
     }
 
+    /// "Diel Eierfels 2023".
+    public var fullName: String {
+        [producer, name, vintage.map(String.init)].compactMap { $0 }.joined(separator: " ")
+    }
+
+    public var link: String { "schwips://wine/\(number)" }
+
     public var allBottles: [Bottle] { bottles ?? [] }
 
     public var inStockBottles: [Bottle] {

@@ -56,7 +56,11 @@ struct LocalizationCatalogTests {
         #expect(german("Ready to Drink") == "Trinkreif")
         #expect(german("chip.readyToDrink") == "Trinkreif jetzt")
         #expect(german("Mark as Drunk…") == "Als getrunken markieren…")
-        #expect(german("Copy Cellar") == "Keller kopieren")
-        #expect(german("Welcome to Schwips") == "Willkommen bei Schwips")
+        #expect(german("Importing: %@, %@") == "Wird importiert: %1$@, %2$@")
+        #expect(german("Show New Wines") == "Neue Weine zeigen")
+        #expect(german("Open Settings…") == "Einstellungen öffnen…")
+        #expect(german("Wine %@ isn’t in your cellar.") == "Wein %@ ist nicht in deinem Keller.")
+        #expect(german("The photo %@ can’t be read.") == "Das Foto %@ kann nicht gelesen werden.")
+        #expect(german("The date can’t be in the future.") == "Das Datum darf nicht in der Zukunft liegen.")
     }
 }

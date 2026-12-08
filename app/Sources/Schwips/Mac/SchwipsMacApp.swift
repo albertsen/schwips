@@ -8,6 +8,8 @@ import SchwipsCore
 @main
 struct SchwipsMacApp: App {
     @State private var app: AppState
+    /// The MCP server's end in the app: agents reach the cellar through it.
+    private let agentServer: AgentServer
 
     init() {
         let url: URL
@@ -19,7 +21,11 @@ struct SchwipsMacApp: App {
         } catch {
             StoreFailureAlert.show(path: CellarLocation.folder().path, error: error)
         }
-        _app = State(initialValue: AppState(container: container))
+        let state = AppState(container: container)
+        _app = State(initialValue: state)
+        let server = AgentServer(container: container) { state.follow($0) }
+        server.start()
+        agentServer = server
     }
 
     var body: some Scene {
@@ -28,9 +34,9 @@ struct SchwipsMacApp: App {
             RootView()
                 .restoresWindowFrame(named: "main")
                 .environment(app)
-                .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
-                    app.activated()
-                }
+                // The modifier reads the server, so the server goes in outside it.
+                .modifier(AgentsLineModifier())
+                .environment(agentServer)
         }
         .modelContainer(app.container)
         .commands {
@@ -47,7 +53,7 @@ struct SchwipsMacApp: App {
 
         Settings {
             SettingsView()
-                .environment(app)
+                .environment(agentServer)
                 .modelContainer(app.container)
         }
     }

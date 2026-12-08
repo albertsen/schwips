@@ -17,18 +17,18 @@
         }
       }
     },
-    "%@ · %@ · %@": {
+    "%@ · %@: “%@”": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ · %2$@ · %3$@"
+            "value": "%1$@ · %2$@: „%3$@“"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@ · %2$@ · %3$@"
+            "value": "%1$@ · %2$@: “%3$@”"
           }
         }
       }
@@ -337,46 +337,6 @@
         }
       }
     },
-    "%lld photos were missing and were skipped.": {
-      "localizations": {
-        "de": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Foto fehlte und wurde übersprungen."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld Fotos fehlten und wurden übersprungen."
-                }
-              }
-            }
-          }
-        },
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld photo was missing and was skipped."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld photos were missing and were skipped."
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "%lld stars": {
       "localizations": {
         "de": {
@@ -473,6 +433,22 @@
         }
       }
     },
+    "1 to 5 stars.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 bis 5 Sterne."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 to 5 stars."
+          }
+        }
+      }
+    },
     "A to Z": {
       "localizations": {
         "de": {
@@ -501,6 +477,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Acidity"
+          }
+        }
+      }
+    },
+    "Acidity in grams per litre.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Säure in Gramm pro Liter."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acidity in grams per litre."
           }
         }
       }
@@ -537,6 +529,134 @@
         }
       }
     },
+    "Add Photos": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Photos"
+          }
+        }
+      }
+    },
+    "Add Schwips to your agent below, then ask it about your wines.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge Schwips unten zu deinem Agenten hinzu und frag ihn dann nach deinen Weinen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Schwips to your agent below, then ask it about your wines."
+          }
+        }
+      }
+    },
+    "Add Schwips to your agent once. It connects by itself whenever Schwips is open.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge Schwips einmal zu deinem Agenten hinzu. Er verbindet sich von selbst, wenn Schwips geöffnet ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add Schwips to your agent once. It connects by itself whenever Schwips is open."
+          }
+        }
+      }
+    },
+    "Add to Claude Desktop…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu Claude Desktop hinzufügen…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to Claude Desktop…"
+          }
+        }
+      }
+    },
+    "Adds label photos to a wine from image files on this Mac. The files stay where they are.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt einem Wein Etikettfotos aus Bilddateien auf diesem Mac hinzu. Die Dateien bleiben, wo sie sind."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds label photos to a wine from image files on this Mac. The files stay where they are."
+          }
+        }
+      }
+    },
+    "Adds one 750 ml bottle in stock with the wine’s price.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt eine Flasche mit 750 ml in den Bestand hinzu, mit dem Preis des Weins."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds one 750 ml bottle in stock with the wine’s price."
+          }
+        }
+      }
+    },
+    "Adds researched bottles with their label photos, all or nothing. A bottle goes to the wine named by wine_number, or to the wine it matches; otherwise a new wine is created. Read get_import_guide first. Photo files stay where they are.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimmt recherchierte Flaschen mit ihren Etikettfotos auf, alles oder nichts. Eine Flasche kommt zum Wein, den wine_number nennt, oder zum Wein, der übereinstimmt; sonst entsteht ein neuer Wein. Lies zuerst get_import_guide. Die Fotodateien bleiben, wo sie sind."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds researched bottles with their label photos, all or nothing. A bottle goes to the wine named by wine_number, or to the wine it matches; otherwise a new wine is created. Read get_import_guide first. Photo files stay where they are."
+          }
+        }
+      }
+    },
+    "Adds the bottle to this wine of the cellar; wine may then be left out.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fügt die Flasche diesem Wein im Keller hinzu; wine kann dann fehlen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adds the bottle to this wine of the cellar; wine may then be left out."
+          }
+        }
+      }
+    },
     "Alcohol": {
       "localizations": {
         "de": {
@@ -549,6 +669,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alcohol"
+          }
+        }
+      }
+    },
+    "Alcohol by volume, in percent.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alkoholgehalt in Volumenprozent."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alcohol by volume, in percent."
           }
         }
       }
@@ -585,6 +721,22 @@
         }
       }
     },
+    "Any agent that can start a local MCP server can use Schwips. Add a server with these settings:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeder Agent, der einen lokalen MCP-Server starten kann, kann Schwips verwenden. Füge einen Server mit diesen Einstellungen hinzu:"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Any agent that can start a local MCP server can use Schwips. Add a server with these settings:"
+          }
+        }
+      }
+    },
     "Appellation": {
       "localizations": {
         "de": {
@@ -601,18 +753,18 @@
         }
       }
     },
-    "Bottle %lld: the photo %@ isn’t in incoming/.": {
+    "Arguments": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Flasche %1$lld: Das Foto %2$@ liegt nicht in incoming/."
+            "value": "Argumente"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bottle %1$lld: the photo %2$@ isn’t in incoming/."
+            "value": "Arguments"
           }
         }
       }
@@ -697,6 +849,22 @@
         }
       }
     },
+    "Can’t start the MCP server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP-Server kann nicht starten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can’t start the MCP server"
+          }
+        }
+      }
+    },
     "Cellar": {
       "localizations": {
         "de": {
@@ -729,34 +897,82 @@
         }
       }
     },
-    "Choose Folder…": {
+    "Changes the day a drunk bottle was drunk.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ordner auswählen…"
+            "value": "Ändert den Tag, an dem eine getrunkene Flasche getrunken wurde."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose Folder…"
+            "value": "Changes the day a drunk bottle was drunk."
           }
         }
       }
     },
-    "Choose…": {
+    "Changes the values given and leaves the others as they are; null removes a value. Saves all of them or none. Say in source where changed facts come from.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Auswählen…"
+            "value": "Ändert die angegebenen Werte und lässt die anderen, wie sie sind; null entfernt einen Wert. Speichert alle oder keinen. Gib in source an, woher geänderte Angaben stammen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Choose…"
+            "value": "Changes the values given and leaves the others as they are; null removes a value. Saves all of them or none. Say in source where changed facts come from."
+          }
+        }
+      }
+    },
+    "Claude Desktop couldn’t be opened.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop konnte nicht geöffnet werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop couldn’t be opened."
+          }
+        }
+      }
+    },
+    "Claude Desktop isn’t installed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop ist nicht installiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop isn’t installed."
+          }
+        }
+      }
+    },
+    "Claude Desktop then asks you to install it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop fragt dann, ob es installiert werden soll."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude Desktop then asks you to install it."
           }
         }
       }
@@ -793,6 +1009,22 @@
         }
       }
     },
+    "Closure.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschluss."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Closure."
+          }
+        }
+      }
+    },
     "Colour": {
       "localizations": {
         "de": {
@@ -809,146 +1041,98 @@
         }
       }
     },
-    "Continue": {
+    "Colour.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Weiter"
+            "value": "Farbe."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Continue"
+            "value": "Colour."
           }
         }
       }
     },
-    "Copied %lld wines, %lld bottles and %lld photos from the web app.": {
+    "Command": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$lld Weine, %2$lld Flaschen und %3$lld Fotos aus der Web-App kopiert."
+            "value": "Befehl"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copied %1$lld wines, %2$lld bottles and %3$lld photos from the web app."
+            "value": "Command"
           }
         }
       }
     },
-    "Copy Cellar": {
+    "Connect Other Agents": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keller kopieren"
+            "value": "Andere Agenten verbinden"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Cellar"
+            "value": "Connect Other Agents"
           }
         }
       }
     },
-    "Copy Cellar from Web App…": {
+    "Connect an agent": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Keller aus Web-App kopieren…"
+            "value": "Einen Agenten verbinden"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copy Cellar from Web App…"
+            "value": "Connect an agent"
           }
         }
       }
     },
-    "Copying leaves the web app’s files as they are.": {
+    "Connected": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Beim Kopieren bleiben die Dateien der Web-App unverändert."
+            "value": "Verbunden"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying leaves the web app’s files as they are."
+            "value": "Connected"
           }
         }
       }
     },
-    "Copying your cellar…": {
+    "Copy": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dein Keller wird kopiert…"
+            "value": "Kopieren"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Copying your cellar…"
-          }
-        }
-      }
-    },
-    "Couldn’t copy the cellar": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keller konnte nicht kopiert werden"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn’t copy the cellar"
-          }
-        }
-      }
-    },
-    "Couldn’t import the review of %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Review vom %@ konnte nicht importiert werden"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn’t import the review of %@"
-          }
-        }
-      }
-    },
-    "Couldn’t save the cellar: %@": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Der Keller konnte nicht gespeichert werden: %@"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn’t save the cellar: %@"
+            "value": "Copy"
           }
         }
       }
@@ -985,6 +1169,38 @@
         }
       }
     },
+    "Delete Wine": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wein löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Wine"
+          }
+        }
+      }
+    },
+    "Deletes a wine with its bottles, history and photos. Schwips can’t undo this: ask the user first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löscht einen Wein mit seinen Flaschen, seinem Verlauf und seinen Fotos. Schwips kann das nicht widerrufen: Frag vorher den Nutzer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deletes a wine with its bottles, history and photos. Schwips can’t undo this: ask the user first."
+          }
+        }
+      }
+    },
     "Description": {
       "localizations": {
         "de": {
@@ -997,6 +1213,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Description"
+          }
+        }
+      }
+    },
+    "Dishes the wine goes with.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gerichte, zu denen der Wein passt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dishes the wine goes with."
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fertig"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
           }
         }
       }
@@ -1145,6 +1393,22 @@
         }
       }
     },
+    "Edit Wine": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wein bearbeiten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Wine"
+          }
+        }
+      }
+    },
     "Enter a price of 0 or more.": {
       "localizations": {
         "de": {
@@ -1225,6 +1489,22 @@
         }
       }
     },
+    "Everything else printed on the label, such as barrel ageing or the bottle number.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alles andere, was auf dem Etikett steht, etwa Fassausbau oder Flaschennummer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything else printed on the label, such as barrel ageing or the bottle number."
+          }
+        }
+      }
+    },
     "Filters": {
       "localizations": {
         "de": {
@@ -1273,6 +1553,22 @@
         }
       }
     },
+    "First year of the drinking window.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstes Jahr der Trinkreife."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First year of the drinking window."
+          }
+        }
+      }
+    },
     "Food pairing": {
       "localizations": {
         "de": {
@@ -1285,6 +1581,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Food pairing"
+          }
+        }
+      }
+    },
+    "For each field, where its value came from.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für jedes Feld, woher sein Wert stammt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For each field, where its value came from."
           }
         }
       }
@@ -1321,6 +1633,22 @@
         }
       }
     },
+    "Full paths of image files on this Mac; a path may start with ~.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollständige Pfade von Bilddateien auf diesem Mac; ein Pfad darf mit ~ beginnen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full paths of image files on this Mac; a path may start with ~."
+          }
+        }
+      }
+    },
     "Given away": {
       "localizations": {
         "de": {
@@ -1333,6 +1661,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "Given away"
+          }
+        }
+      }
+    },
+    "Gives every stored value of one wine: its facts with their sources, grapes, description, the user’s notes, rating, links, bottles with their history, and the ids of its photos.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gibt jeden gespeicherten Wert eines Weins: seine Angaben mit ihren Quellen, Rebsorten, Beschreibung, die Notizen des Nutzers, Bewertung, Links, Flaschen mit ihrem Verlauf und die Ids seiner Fotos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gives every stored value of one wine: its facts with their sources, grapes, description, the user’s notes, rating, links, bottles with their history, and the ids of its photos."
+          }
+        }
+      }
+    },
+    "Gives one label photo of a wine as an image.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gibt ein Etikettfoto eines Weins als Bild."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gives one label photo of a wine as an image."
+          }
+        }
+      }
+    },
+    "Gives the rules for reading label photos and researching wines. Call it before import_wines.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gibt die Regeln zum Lesen von Etikettfotos und zum Recherchieren von Weinen. Ruf sie vor import_wines auf."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gives the rules for reading label photos and researching wines. Call it before import_wines."
           }
         }
       }
@@ -1401,18 +1777,66 @@
         }
       }
     },
-    "Import folder not found": {
+    "How sure you are of the wine’s data, 0 to 1.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Import-Ordner nicht gefunden"
+            "value": "Wie sicher du dir bei den Daten des Weins bist, 0 bis 1."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Import folder not found"
+            "value": "How sure you are of the wine’s data, 0 to 1."
+          }
+        }
+      }
+    },
+    "How to connect other agents…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere Agenten verbinden…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to connect other agents…"
+          }
+        }
+      }
+    },
+    "Import Guide": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importregeln"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Guide"
+          }
+        }
+      }
+    },
+    "Import Wines": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weine importieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import Wines"
           }
         }
       }
@@ -1457,18 +1881,18 @@
         }
       }
     },
-    "Importing review of %@… %@, %@": {
+    "Importing: %@, %@": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review vom %1$@ wird importiert… %2$@, %3$@"
+            "value": "Wird importiert: %1$@, %2$@"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Importing review of %1$@… %2$@, %3$@"
+            "value": "Importing: %1$@, %2$@"
           }
         }
       }
@@ -1505,6 +1929,70 @@
         }
       }
     },
+    "Its share of the wine, 0 to 100.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ihr Anteil am Wein, 0 bis 100."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its share of the wine, 0 to 100."
+          }
+        }
+      }
+    },
+    "Key": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlüssel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Key"
+          }
+        }
+      }
+    },
+    "Last change": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzte Änderung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last change"
+          }
+        }
+      }
+    },
+    "Last import": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Letzter Import"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last import"
+          }
+        }
+      }
+    },
     "Last import %@": {
       "localizations": {
         "de": {
@@ -1521,34 +2009,18 @@
         }
       }
     },
-    "Last import:": {
+    "Last year of the drinking window.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Letzter Import:"
+            "value": "Letztes Jahr der Trinkreife."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Last import:"
-          }
-        }
-      }
-    },
-    "Later": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Später"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Later"
+            "value": "Last year of the drinking window."
           }
         }
       }
@@ -1565,6 +2037,70 @@
           "stringUnit": {
             "state": "translated",
             "value": "Latest first"
+          }
+        }
+      }
+    },
+    "List Grapes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rebsorten auflisten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List Grapes"
+          }
+        }
+      }
+    },
+    "List Wines": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weine auflisten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List Wines"
+          }
+        }
+      }
+    },
+    "Lists the cellar’s grapes with their synonyms and how many wines have each.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listet die Rebsorten des Kellers mit ihren Synonymen und der Zahl der Weine je Sorte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lists the cellar’s grapes with their synonyms and how many wines have each."
+          }
+        }
+      }
+    },
+    "Lists the wines of one of the window’s lists, narrowed by search words and filters and sorted, exactly as the window would show them. Each wine comes with what finding and pairing need, its number and its link. The window itself is not changed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listet die Weine einer Liste des Fensters, eingeschränkt durch Suchwörter und Filter und sortiert, genau wie das Fenster sie zeigen würde. Jeder Wein kommt mit dem, was Suchen und Empfehlen brauchen, mit Nummer und Link. Das Fenster selbst bleibt unverändert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lists the wines of one of the window’s lists, narrowed by search words and filters and sorted, exactly as the window would show them. Each wine comes with what finding and pairing need, its number and its link. The window itself is not changed."
           }
         }
       }
@@ -1601,6 +2137,54 @@
         }
       }
     },
+    "MCP Server": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP-Server"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP Server"
+          }
+        }
+      }
+    },
+    "MCP Server enabled": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP-Server aktiviert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP Server enabled"
+          }
+        }
+      }
+    },
+    "MCP Server enabled (%lld)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP-Server aktiviert (%lld)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MCP Server enabled (%lld)"
+          }
+        }
+      }
+    },
     "Mark as Drunk": {
       "localizations": {
         "de": {
@@ -1629,6 +2213,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mark as Drunk…"
+          }
+        }
+      }
+    },
+    "Marks a bottle in stock as drunk.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markiert eine Flasche im Bestand als getrunken."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marks a bottle in stock as drunk."
           }
         }
       }
@@ -1710,38 +2310,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Next photo"
-          }
-        }
-      }
-    },
-    "No folder chosen": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kein Ordner ausgewählt"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No folder chosen"
-          }
-        }
-      }
-    },
-    "No import folder chosen": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kein Import-Ordner ausgewählt"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No import folder chosen"
           }
         }
       }
@@ -1971,38 +2539,6 @@
         }
       }
     },
-    "Nothing was copied.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Es wurde nichts kopiert."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing was copied."
-          }
-        }
-      }
-    },
-    "Nothing was imported; the photos stay in incoming/.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Es wurde nichts importiert; die Fotos bleiben in incoming/."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nothing was imported; the photos stay in incoming/."
-          }
-        }
-      }
-    },
     "OK": {
       "localizations": {
         "de": {
@@ -2015,6 +2551,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        }
+      }
+    },
+    "Off": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
           }
         }
       }
@@ -2035,18 +2587,226 @@
         }
       }
     },
-    "Open Review": {
+    "On": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Review öffnen"
+            "value": "An"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open Review"
+            "value": "On"
+          }
+        }
+      }
+    },
+    "Only a bottle in stock can be marked as drunk.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur eine Flasche im Bestand kann als getrunken markiert werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only a bottle in stock can be marked as drunk."
+          }
+        }
+      }
+    },
+    "Only a bottle in stock can be removed.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur eine Flasche im Bestand kann entfernt werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only a bottle in stock can be removed."
+          }
+        }
+      }
+    },
+    "Only a drunk bottle has a drunk date.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur eine getrunkene Flasche hat ein Trinkdatum."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only a drunk bottle has a drunk date."
+          }
+        }
+      }
+    },
+    "Only the bare legal tier, such as DOCG or VDP.Erste Lage.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur die reine Stufe, etwa DOCG oder VDP.Erste Lage."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the bare legal tier, such as DOCG or VDP.Erste Lage."
+          }
+        }
+      }
+    },
+    "Only wines in this ten-euro price step, given by its lower end: 20 means from 20 to under 30 euros.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Weine in dieser Preisstufe von zehn Euro, angegeben durch ihr unteres Ende: 20 heißt von 20 bis unter 30 Euro."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only wines in this ten-euro price step, given by its lower end: 20 means from 20 to under 30 euros."
+          }
+        }
+      }
+    },
+    "Only wines of this colour.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Weine dieser Farbe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only wines of this colour."
+          }
+        }
+      }
+    },
+    "Only wines of this country, as stored.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Weine aus diesem Land, wie gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only wines of this country, as stored."
+          }
+        }
+      }
+    },
+    "Only wines of this region, as stored.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Weine aus dieser Region, wie gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only wines of this region, as stored."
+          }
+        }
+      }
+    },
+    "Only wines of this type.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Weine dieser Art."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only wines of this type."
+          }
+        }
+      }
+    },
+    "Only wines of this winery, as stored.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Weine dieses Weinguts, wie gespeichert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only wines of this winery, as stored."
+          }
+        }
+      }
+    },
+    "Only wines with this canonical grape, as list_grapes names it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Weine mit dieser Rebsorte, wie list_grapes sie nennt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only wines with this canonical grape, as list_grapes names it."
+          }
+        }
+      }
+    },
+    "Only wines with this rating, 1 to 5 stars.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Weine mit dieser Bewertung, 1 bis 5 Sterne."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only wines with this rating, 1 to 5 stars."
+          }
+        }
+      }
+    },
+    "Open Settings…": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen öffnen…"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings…"
           }
         }
       }
@@ -2063,6 +2823,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open photo %@"
+          }
+        }
+      }
+    },
+    "Opens the MCP Server settings": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnet die MCP-Server-Einstellungen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the MCP Server settings"
           }
         }
       }
@@ -2131,18 +2907,18 @@
         }
       }
     },
-    "Put label photos in incoming/ and run /import-wines in Claude Code. New bottles appear here by themselves.": {
+    "Problem": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lege Etikettfotos in incoming/ und führe /import-wines in Claude Code aus. Neue Flaschen erscheinen hier von selbst."
+            "value": "Problem"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Put label photos in incoming/ and run /import-wines in Claude Code. New bottles appear here by themselves."
+            "value": "Problem"
           }
         }
       }
@@ -2260,6 +3036,22 @@
         }
       }
     },
+    "Remove Photo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Photo"
+          }
+        }
+      }
+    },
     "Remove this bottle?": {
       "localizations": {
         "de": {
@@ -2272,6 +3064,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove this bottle?"
+          }
+        }
+      }
+    },
+    "Removes a bottle in stock that was added by mistake. For a bottle that was opened, use mark_drunk. Schwips can’t undo this: ask the user first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernt eine Flasche im Bestand, die versehentlich hinzugefügt wurde. Für eine geöffnete Flasche nimm mark_drunk. Schwips kann das nicht widerrufen: Frag vorher den Nutzer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removes a bottle in stock that was added by mistake. For a bottle that was opened, use mark_drunk. Schwips can’t undo this: ask the user first."
+          }
+        }
+      }
+    },
+    "Removes one photo of a wine. Schwips can’t undo this: ask the user first.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernt ein Foto eines Weins. Schwips kann das nicht widerrufen: Frag vorher den Nutzer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Removes one photo of a wine. Schwips can’t undo this: ask the user first."
           }
         }
       }
@@ -2340,6 +3164,22 @@
         }
       }
     },
+    "Residual sugar in grams per litre.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restzucker in Gramm pro Liter."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Residual sugar in grams per litre."
+          }
+        }
+      }
+    },
     "Schwips": {
       "localizations": {
         "de": {
@@ -2352,22 +3192,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Schwips"
-          }
-        }
-      }
-    },
-    "Schwips adds new bottles from the review files that /import-wines writes. Choose your Schwips runtime folder, the one that holds incoming/ and data/.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schwips fügt neue Flaschen aus den Review-Dateien hinzu, die /import-wines schreibt. Wähle deinen Schwips-runtime-Ordner, der incoming/ und data/ enthält."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schwips adds new bottles from the review files that /import-wines writes. Choose your Schwips runtime folder, the one that holds incoming/ and data/."
           }
         }
       }
@@ -2388,34 +3212,50 @@
         }
       }
     },
-    "Schwips folder:": {
+    "Schwips isn’t open. Open Schwips and check what was saved before you try again.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schwips-Ordner:"
+            "value": "Schwips ist nicht geöffnet. Öffne Schwips und prüfe, was gespeichert wurde, bevor du es noch einmal versuchst."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schwips folder:"
+            "value": "Schwips isn’t open. Open Schwips and check what was saved before you try again."
           }
         }
       }
     },
-    "Schwips watches incoming/review/ in this folder and imports each new review file once, with its photos from incoming/.": {
+    "Schwips isn’t open. Open Schwips and try again.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schwips beobachtet incoming/review/ in diesem Ordner und importiert jede neue Review-Datei einmal, mit ihren Fotos aus incoming/."
+            "value": "Schwips ist nicht geöffnet. Öffne Schwips und versuche es noch einmal."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Schwips watches incoming/review/ in this folder and imports each new review file once, with its photos from incoming/."
+            "value": "Schwips isn’t open. Open Schwips and try again."
+          }
+        }
+      }
+    },
+    "Schwips’s MCP server is off. Turn on “MCP Server enabled” in Schwips’s Settings → MCP Server.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der MCP-Server von Schwips ist aus. Schalte „MCP-Server aktiviert“ in den Einstellungen von Schwips unter MCP-Server ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwips’s MCP server is off. Turn on “MCP Server enabled” in Schwips’s Settings → MCP Server."
           }
         }
       }
@@ -2452,18 +3292,34 @@
         }
       }
     },
-    "Show Incoming Folder": {
+    "Serving temperature in °C, such as 10-12.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Eingangsordner zeigen"
+            "value": "Serviertemperatur in °C, etwa 10-12."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show Incoming Folder"
+            "value": "Serving temperature in °C, such as 10-12."
+          }
+        }
+      }
+    },
+    "Sets where a bottle is.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legt den Lagerort einer Flasche fest."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sets where a bottle is."
           }
         }
       }
@@ -2484,6 +3340,22 @@
         }
       }
     },
+    "Show Photo": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto anzeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Photo"
+          }
+        }
+      }
+    },
     "Show Photos": {
       "localizations": {
         "de": {
@@ -2500,18 +3372,18 @@
         }
       }
     },
-    "Show in Finder": {
+    "Show Wine": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Im Finder zeigen"
+            "value": "Wein anzeigen"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Show in Finder"
+            "value": "Show Wine"
           }
         }
       }
@@ -2580,18 +3452,34 @@
         }
       }
     },
-    "Start Empty": {
+    "Status": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Leer beginnen"
+            "value": "Status"
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Start Empty"
+            "value": "Status"
+          }
+        }
+      }
+    },
+    "Switch on the MCP server, connect your agent and ask it to import your label photos. New bottles appear here by themselves.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalte den MCP-Server ein, verbinde deinen Agenten und bitte ihn, deine Etikettfotos zu importieren. Neue Flaschen erscheinen hier von selbst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Switch on the MCP server, connect your agent and ask it to import your label photos. New bottles appear here by themselves."
           }
         }
       }
@@ -2612,18 +3500,146 @@
         }
       }
     },
-    "The cellar isn’t empty.": {
+    "Taste.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der Keller ist nicht leer."
+            "value": "Geschmack."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The cellar isn’t empty."
+            "value": "Taste."
+          }
+        }
+      }
+    },
+    "The agent starts the command itself and talks to it over standard input and output. Schwips must be open, with “MCP Server enabled” turned on.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Agent startet den Befehl selbst und spricht über Standardeingabe und -ausgabe mit ihm. Schwips muss geöffnet sein, mit eingeschaltetem „MCP-Server aktiviert“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The agent starts the command itself and talks to it over standard input and output. Schwips must be open, with “MCP Server enabled” turned on."
+          }
+        }
+      }
+    },
+    "The bottles, one entry per physical bottle.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Flaschen, ein Eintrag je Flasche."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bottles, one entry per physical bottle."
+          }
+        }
+      }
+    },
+    "The bottle’s id, from get_wine.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Id der Flasche, aus get_wine."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bottle’s id, from get_wine."
+          }
+        }
+      }
+    },
+    "The bottle’s id, from get_wine. Without it, the first bottle in stock.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Id der Flasche, aus get_wine. Ohne sie die erste Flasche im Bestand."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The bottle’s id, from get_wine. Without it, the first bottle in stock."
+          }
+        }
+      }
+    },
+    "The canonical grape name, German-preferred, such as Grauburgunder.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der kanonische Name der Rebsorte, deutsch bevorzugt, etwa Grauburgunder."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The canonical grape name, German-preferred, such as Grauburgunder."
+          }
+        }
+      }
+    },
+    "The connection for agents couldn’t be opened. Agents can’t use the cellar until it starts.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Verbindung für Agenten konnte nicht geöffnet werden. Agenten können den Keller erst verwenden, wenn sie startet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection for agents couldn’t be opened. Agents can’t use the cellar until it starts."
+          }
+        }
+      }
+    },
+    "The country.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Land."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The country."
+          }
+        }
+      }
+    },
+    "The current retail price in euros.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der aktuelle Ladenpreis in Euro."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The current retail price in euros."
           }
         }
       }
@@ -2644,34 +3660,50 @@
         }
       }
     },
-    "The file has no bottles.": {
+    "The day, like 2026-11-23.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Datei enthält keine Flaschen."
+            "value": "Der Tag, wie 2026-11-23."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The file has no bottles."
+            "value": "The day, like 2026-11-23."
           }
         }
       }
     },
-    "The file isn’t valid JSON.": {
+    "The day, like 2026-11-23. Without it, today.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Datei ist kein gültiges JSON."
+            "value": "Der Tag, wie 2026-11-23. Ohne ihn heute."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The file isn’t valid JSON."
+            "value": "The day, like 2026-11-23. Without it, today."
+          }
+        }
+      }
+    },
+    "The description of the wine.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Beschreibung des Weins."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The description of the wine."
           }
         }
       }
@@ -2692,6 +3724,70 @@
         }
       }
     },
+    "The grapes in label order. Replaces them all.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Rebsorten in der Reihenfolge des Etiketts. Ersetzt alle."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The grapes in label order. Replaces them all."
+          }
+        }
+      }
+    },
+    "The grape’s colour.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Farbe der Rebsorte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The grape’s colour."
+          }
+        }
+      }
+    },
+    "The name as printed, such as Pinot Grigio.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Name wie gedruckt, etwa Pinot Grigio."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The name as printed, such as Pinot Grigio."
+          }
+        }
+      }
+    },
+    "The named designation, such as Brunello di Montalcino.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die benannte Herkunftsbezeichnung, etwa Brunello di Montalcino."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The named designation, such as Brunello di Montalcino."
+          }
+        }
+      }
+    },
     "The photo %@ can’t be read as an image.": {
       "localizations": {
         "de": {
@@ -2708,18 +3804,146 @@
         }
       }
     },
-    "The web app’s cellar is in this folder": {
+    "The photo %@ can’t be read.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Der Keller der Web-App liegt in diesem Ordner"
+            "value": "Das Foto %@ kann nicht gelesen werden."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The web app’s cellar is in this folder"
+            "value": "The photo %@ can’t be read."
+          }
+        }
+      }
+    },
+    "The photo’s id, from get_wine.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Id des Fotos, aus get_wine."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photo’s id, from get_wine."
+          }
+        }
+      }
+    },
+    "The photo’s id, from get_wine. Without it, the main photo.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Id des Fotos, aus get_wine. Ohne sie das Hauptfoto."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The photo’s id, from get_wine. Without it, the main photo."
+          }
+        }
+      }
+    },
+    "The price in euros; every bottle of the wine gets it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Preis in Euro; jede Flasche des Weins bekommt ihn."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The price in euros; every bottle of the wine gets it."
+          }
+        }
+      }
+    },
+    "The region.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Region."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The region."
+          }
+        }
+      }
+    },
+    "The size in millilitres. Without it, 750.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Größe in Millilitern. Ohne sie 750."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The size in millilitres. Without it, 750."
+          }
+        }
+      }
+    },
+    "The sort field. Without it, winery.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Sortierfeld. Ohne es winery."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sort field. Without it, winery."
+          }
+        }
+      }
+    },
+    "The user’s own notes.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die eigenen Notizen des Nutzers."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The user’s own notes."
+          }
+        }
+      }
+    },
+    "The vineyard.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Lage."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The vineyard."
           }
         }
       }
@@ -2740,34 +3964,114 @@
         }
       }
     },
-    "This folder can’t be found. Choose it again to keep importing.": {
+    "The winery.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieser Ordner wurde nicht gefunden. Wähle ihn erneut aus, um weiter zu importieren."
+            "value": "Das Weingut."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder can’t be found. Choose it again to keep importing."
+            "value": "The winery."
           }
         }
       }
     },
-    "This folder has no incoming/ folder. Choose the runtime folder of your Schwips checkout.": {
+    "The wine’s name, as printed.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dieser Ordner hat keinen Ordner incoming/. Wähle den runtime-Ordner deines Schwips-Checkouts."
+            "value": "Der Name des Weins, wie gedruckt."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This folder has no incoming/ folder. Choose the runtime folder of your Schwips checkout."
+            "value": "The wine’s name, as printed."
+          }
+        }
+      }
+    },
+    "The wine’s number.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Nummer des Weins."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The wine’s number."
+          }
+        }
+      }
+    },
+    "The year; null for a wine without vintage.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Jahr; null für einen Wein ohne Jahrgang."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The year; null for a wine without vintage."
+          }
+        }
+      }
+    },
+    "There is no argument “%@”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gibt kein Argument „%@“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no argument “%@”."
+          }
+        }
+      }
+    },
+    "There is no tool “%@”.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gibt kein Werkzeug „%@“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is no tool “%@”."
+          }
+        }
+      }
+    },
+    "This call is too large. Send fewer photos at once.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Aufruf ist zu groß. Sende weniger Fotos auf einmal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This call is too large. Send fewer photos at once."
           }
         }
       }
@@ -2800,6 +4104,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Type"
+          }
+        }
+      }
+    },
+    "Type.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Art."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type."
           }
         }
       }
@@ -2852,18 +4172,178 @@
         }
       }
     },
-    "Welcome to Schwips": {
+    "Web addresses about the wine. Replaces them all.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Willkommen bei Schwips"
+            "value": "Webadressen zum Wein. Ersetzt alle."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Welcome to Schwips"
+            "value": "Web addresses about the wine. Replaces them all."
+          }
+        }
+      }
+    },
+    "What stayed unclear, for the user.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was offen blieb, für den Nutzer."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What stayed unclear, for the user."
+          }
+        }
+      }
+    },
+    "What the user paid, only if they say so.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Was der Nutzer bezahlt hat, nur wenn er es sagt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What the user paid, only if they say so."
+          }
+        }
+      }
+    },
+    "Where it was bought.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wo er gekauft wurde."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where it was bought."
+          }
+        }
+      }
+    },
+    "Where the bottle is.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wo die Flasche liegt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where the bottle is."
+          }
+        }
+      }
+    },
+    "Where the bottle is; null removes it.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wo die Flasche liegt; null entfernt den Ort."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where the bottle is; null removes it."
+          }
+        }
+      }
+    },
+    "Where the changed facts come from. Required when facts change; rating and user_notes need none.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woher die geänderten Angaben stammen. Nötig, wenn sich Angaben ändern; rating und user_notes brauchen keine Quelle."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where the changed facts come from. Required when facts change; rating and user_notes need none."
+          }
+        }
+      }
+    },
+    "Whether the wine is organic.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ob der Wein bio ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whether the wine is organic."
+          }
+        }
+      }
+    },
+    "Whether the wine is vegan.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ob der Wein vegan ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whether the wine is vegan."
+          }
+        }
+      }
+    },
+    "Which list. Without it, in_stock.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Welche Liste. Ohne Angabe in_stock."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Which list. Without it, in_stock."
+          }
+        }
+      }
+    },
+    "While Schwips is open, an agent such as Claude or Codex can do what you can do in the app, and more: recommend wines, import new bottles with their label photos, and edit or delete wines.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solange Schwips geöffnet ist, kann ein Agent wie Claude oder Codex alles tun, was du in der App tun kannst, und mehr: Weine empfehlen, neue Flaschen mit ihren Etikettfotos importieren und Weine bearbeiten oder löschen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While Schwips is open, an agent such as Claude or Codex can do what you can do in the app, and more: recommend wines, import new bottles with their label photos, and edit or delete wines."
           }
         }
       }
@@ -2880,6 +4360,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wine"
+          }
+        }
+      }
+    },
+    "Wine %@ has no bottle in stock.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wein %@ hat keine Flasche im Bestand."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wine %@ has no bottle in stock."
+          }
+        }
+      }
+    },
+    "Wine %@ has no bottle to carry a price.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wein %@ hat keine Flasche, die einen Preis tragen kann."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wine %@ has no bottle to carry a price."
+          }
+        }
+      }
+    },
+    "Wine %@ has no bottle with that id.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wein %@ hat keine Flasche mit dieser Id."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wine %@ has no bottle with that id."
+          }
+        }
+      }
+    },
+    "Wine %@ has no photo with that id.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wein %@ hat kein Foto mit dieser Id."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wine %@ has no photo with that id."
+          }
+        }
+      }
+    },
+    "Wine %@ has no photos.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wein %@ hat keine Fotos."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wine %@ has no photos."
           }
         }
       }
@@ -2916,6 +4476,38 @@
         }
       }
     },
+    "Without it, in_stock.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Angabe in_stock."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without it, in_stock."
+          }
+        }
+      }
+    },
+    "Words to search for, like the search field.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wörter, nach denen gesucht wird, wie im Suchfeld."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Words to search for, like the search field."
+          }
+        }
+      }
+    },
     "Your cellar is empty": {
       "localizations": {
         "de": {
@@ -2932,6 +4524,22 @@
         }
       }
     },
+    "Your wine cellar in Schwips: recommend wines, import new bottles and keep the inventory.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Weinkeller in Schwips: Weine empfehlen, neue Flaschen importieren und den Bestand pflegen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your wine cellar in Schwips: recommend wines, import new bottles and keep the inventory."
+          }
+        }
+      }
+    },
     "Z to A": {
       "localizations": {
         "de": {
@@ -2944,6 +4552,38 @@
           "stringUnit": {
             "state": "translated",
             "value": "Z to A"
+          }
+        }
+      }
+    },
+    "agent.instructions": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwips ist der Weinkeller des Nutzers auf diesem Mac. Ein Wein ist das Produkt, eine Flasche ein einzelnes Stück davon. Jeder Wein hat eine Nummer und einen Link schwips://wine/<number>, der ihn in Schwips auswählt; gib den Link an, wann immer du einen seiner Weine nennst.\n\nWein zu einem Gericht oder Anlass empfehlen: Lies den Bestand jedes Mal mit list_wines, nie aus dem Gedächtnis, und empfiehl nur Weine, die vorrätig sind. Urteile nach Säure, Tannin, Süße, Körper und Aromen, nicht nur nach dem Feld food_pairing, auch wenn ein Treffer dort ein starkes Signal ist. Beachte die Notizen und Bewertungen des Nutzers. Deftige, fettige, gegrillte oder tomatenbasierte Gerichte vertragen kräftigere, säurebetonte Rotweine; Fisch, Meeresfrüchte und cremige oder eierhaltige Gerichte trockene Weißweine, Rosé oder Sekt; scharfe asiatische Küche etwas Restsüße (Kabinett, feinherb); bei Käse zählen Reife und Festigkeit; bei einem Anlass der Stil. Nenne ein bis drei Weine, den besten zuerst, jeden mit einem Satz Begründung, der Zahl der vorrätigen Flaschen und seinem Link. Erwähne einen Treffer in food_pairing, und passen mehrere ähnlich gut, sag, welchen du vorziehst und warum.\n\nBevor du Flaschen importierst, ruf get_import_guide auf und folge ihm.\n\nDeine Änderungen stehen nicht unter Bearbeiten → Widerrufen in Schwips: Frag den Nutzer, bevor du einen Wein löschst oder eine Flasche oder ein Foto entfernst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwips is the user’s wine cellar on this Mac. A wine is the product, a bottle one physical unit of it. Every wine has a number and a link schwips://wine/<number> that selects it in Schwips; give the link whenever you name a wine of theirs.\n\nRecommending a wine for a dish or an occasion: read the stock with list_wines every time, never from memory, and recommend only wines in stock. Judge by acidity, tannin, sweetness, body and aroma, not only by the food_pairing field, though a match there is a strong signal. Heed the user’s notes and ratings. Hearty, fatty, grilled or tomato dishes suit fuller reds with acidity; fish, seafood and creamy or egg dishes suit dry whites, rosé or sparkling wine; spicy Asian food suits some residual sweetness (Kabinett, off-dry); with cheese go by age and firmness; for an occasion go by style. Name one to three wines, best first, each with one sentence of reason, the number of bottles in stock and its link. Mention a match in food_pairing, and if several fit about equally, say which you favour and why.\n\nBefore importing bottles, call get_import_guide and follow it.\n\nYour changes are not on Edit → Undo in Schwips: ask the user before you delete a wine or remove a bottle or a photo."
+          }
+        }
+      }
+    },
+    "agent.noChangeYet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None yet"
           }
         }
       }
@@ -3108,34 +4748,162 @@
         }
       }
     },
-    "data/schwips.db can’t be read: %@.": {
+    "false reverses the order. Without it, true.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "data/schwips.db lässt sich nicht lesen: %@."
+            "value": "false kehrt die Reihenfolge um. Ohne Angabe true."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "data/schwips.db can’t be read: %@."
+            "value": "false reverses the order. Without it, true."
           }
         }
       }
     },
-    "data/schwips.db is missing.": {
+    "guide.designations": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "data/schwips.db fehlt."
+            "value": "Qualitätsstufe und Appellation\nquality_level enthält nur die reine Stufe (DOCG, VDP.Erste Lage); appellation die benannte Herkunftsbezeichnung (Brunello di Montalcino, Saint-Estèphe). Nie zusammenziehen oder wiederholen."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "data/schwips.db is missing."
+            "value": "Quality level and appellation\nquality_level holds only the bare legal tier (DOCG, VDP.Erste Lage); appellation the named designation (Brunello di Montalcino, Saint-Estèphe). Never combine or repeat them."
+          }
+        }
+      }
+    },
+    "guide.grapes": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rebsorten\nLöse jede gedruckte Sorte auf ihre kanonische Sorte auf, deutsch bevorzugt: Gedrucktes „Pinot Grigio“ wird canonical „Grauburgunder“ mit label_name „Pinot Grigio“. Setze color. Ruf list_grapes auf, um die Sorten und Synonyme zu sehen, die der Keller kennt, und erfinde nie eine Dublette. Eine unbekannte Sorte wird eine neue kanonische Sorte oder eine offene Frage.\nNennt das Etikett statt Rebsorten eine Herkunftsbezeichnung (Chianti, Bordeaux, Rioja, Châteauneuf-du-Pape …), setze appellation (Quelle label), recherchiere die typische oder vorgeschriebene Zusammensetzung (Chianti ist überwiegend Sangiovese), trage diese Sorten mit typischen Anteilen und ohne label_name ein, kennzeichne grapes als research und ergänze eine offene Frage, dass sie aus der Appellation abgeleitet und nicht vom Etikett gelesen sind."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grapes\nResolve every printed grape to its canonical variety, German-preferred: printed “Pinot Grigio” becomes canonical “Grauburgunder” with label_name “Pinot Grigio”. Set color. Call list_grapes for the grapes and synonyms the cellar knows, and never invent a duplicate. An unknown variety becomes a new canonical grape, or an open question.\nIf the label names a designation instead of grapes (Chianti, Bordeaux, Rioja, Châteauneuf-du-Pape …), set appellation (source label), research the typical or legal blend (Chianti is mostly Sangiovese), enter those grapes with typical percentages and no label_name, mark grapes as research and add an open question that they were derived from the appellation, not read from the label."
+          }
+        }
+      }
+    },
+    "guide.grouping": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotos zu Flaschen gruppieren\nGruppiere erst nach der Reihenfolge der Dateinamen (fortlaufende Nummern zeigen meist dieselbe Flasche), dann bestätige es durch Ansehen. Vorderetikett, Rücketikett, Kapsel und beliebig viele überlappende oder gedrehte Aufnahmen desselben Etiketts gehören zusammen; eine Gruppe hat keine feste Größe. Ist die Zuordnung eines Fotos echt mehrdeutig, sag das in open_questions, statt zu raten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grouping photos into bottles\nGroup by file name order first (consecutive numbers usually show the same bottle), then confirm by looking. Front label, back label, capsule and any number of overlapping or turned shots of one label belong together; a group has no fixed size. If a photo’s bottle is truly ambiguous, say so in open_questions instead of guessing."
+          }
+        }
+      }
+    },
+    "guide.importing": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importieren\nRuf import_wines mit einem Eintrag je Flasche auf; eine eigene Freigabe ist nicht nötig. Gib jedes Foto als vollständigen Pfad einer Bilddatei auf diesem Mac an; Schwips verschiebt und ändert die Dateien nie. Der Import gilt ganz oder gar nicht: Bei einem Fehler behebe das genannte Problem und ruf erneut auf. Endet ein Aufruf ohne Antwort, prüf mit list_wines, bevor du es noch einmal versuchst, sonst kommen die Flaschen doppelt hinein. Sag dem Nutzer danach, was importiert wurde, mit dem Link jedes Weins, den offenen Fragen und den Werten, bei denen du unsicher bist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importing\nCall import_wines with one entry per physical bottle; no separate approval is needed. Give each photo as the full path of an image file on this Mac; Schwips never moves or changes the files. The import is all or nothing: on an error, fix the named problem and call again. If a call ends without an answer, check with list_wines before you try again, or the bottles are added twice. Afterwards tell the user what was imported, with each wine’s link, the open questions and the values you are unsure of."
+          }
+        }
+      }
+    },
+    "guide.matching": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weine, die schon im Keller sind\nSchwips fügt eine Flasche einem Wein mit gleichem Erzeuger, Jahrgang, gleicher Appellation, Lage, Name, Qualitätsstufe, Art und Rebsorten hinzu. Dass zwei Schreibweisen denselben Wein meinen, erkennt es nicht; suche deshalb mit list_wines (list all) nach demselben Wein in anderer Schreibung. Soll eine Flasche zu einem bestimmten Wein, gib seine wine_number an und lass wine weg."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wines already in the cellar\nSchwips adds a bottle to a wine with the same producer, vintage, appellation, vineyard, name, quality level, type and grapes. It cannot see that two spellings mean one wine, so search with list_wines (list all) for the same wine written differently. To add a bottle to a particular wine, give its wine_number and leave wine out."
+          }
+        }
+      }
+    },
+    "guide.reading": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Etiketten lesen\nEtiketten können in jeder Sprache sein; lies sie unabhängig davon. Speichere Freitext vom Etikett (producer, region, vineyard, name, eine gedruckte Beschreibung) wie gedruckt. Was du selbst schreibst (eine recherchierte description, food_pairing, open_questions), ist auf Deutsch. Bring wine_type, color, sweetness und closure auf die erlaubten Werte unten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the labels\nLabels may be in any language; read them whatever the language. Store free text from the label (producer, region, vineyard, name, a printed description) as printed. What you write yourself (a researched description, food_pairing, open_questions) is in English. Normalize wine_type, color, sweetness and closure to the allowed values below."
+          }
+        }
+      }
+    },
+    "guide.research": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche\nSuche im Web, was das Etikett nicht sagt: Trinkreife, Zusammensetzung, Bewertungen von Kritikern, Fakten zur Region.\nPreis: Suche den aktuellen Verkaufspreis (Erzeuger-Shop, Fachhändler) für genau diesen Wein und Jahrgang und gib ihn als bottle.current_value an. purchase_price bleibt leer, solange der Nutzer nicht sagt, was er bezahlt hat. Ohne belastbaren Preis lass current_value leer und ergänze eine offene Frage.\nAlles Gedruckte ohne eigenes Feld gehört in extra_data (Fassausbau, Handlese, Flaschennummer, Prämierungen …)."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Research\nSearch the web for what the label doesn’t say: drinking window, blend, critic ratings, facts about the region.\nPrice: look up the current retail price (the producer’s shop, a specialist dealer) of exactly this wine and vintage and give it as bottle.current_value. purchase_price stays empty unless the user says what they paid. Without a reliable price leave current_value empty and add an open question.\nPut everything printed that has no field of its own into extra_data (barrel ageing, hand harvest, bottle number, awards …)."
+          }
+        }
+      }
+    },
+    "guide.sources": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quellen und Zweifel\nHalte in data_sources für jedes Feld fest, ob es vom Etikett (label) oder aus der Recherche (research) stammt, und gib import_confidence von 0 bis 1 an.\nRate nichts. Ist ein Feld unleserlich oder fehlt es, versuch es erst mit Recherche; bleibt es unklar, lass es leer, senke import_confidence und ergänze eine Notiz in open_questions der Flasche (etwa „Jahrgang auf der Kapsel unleserlich: 2019 oder 2021?“). Du darfst den Nutzer fragen; Ungelöstes kommt in open_questions."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sources and doubt\nRecord in data_sources for each field whether it came from the label or from research, and give import_confidence from 0 to 1.\nGuess nothing. If a field is unreadable or missing, try research first; if it stays unclear, leave it empty, lower import_confidence and add a note to the bottle’s open_questions (such as “Vintage on the capsule unreadable: 2019 or 2021?”). You may ask the user; whatever stays unresolved goes into open_questions."
+          }
+        }
+      }
+    },
+    "guide.values": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erlaubte Werte\n%@\nwine_type ist eine grobe Kategorie, geprüft in dieser Reihenfolge: kabinett (das deutsche Prädikat „Kabinett“ steht auf dem Etikett), dann champagne (die Appellation ist Champagne), dann sparkling (jeder andere Sekt, Crémant, Spumante, Cava …), sonst wine (still). Feinere Angaben (GG, Lagenwein, „Rotwein trocken“ …) gehören in quality_level, description oder extra_data."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed values\n%@\nwine_type is a coarse category, checked in this order: kabinett (the German Prädikat “Kabinett” is on the label), then champagne (the appellation is Champagne), then sparkling (any other Sekt, Crémant, Spumante, Cava …), else wine (still). Finer designations (GG, Lagenwein, “Rotwein trocken” …) go into quality_level, description or extra_data."
           }
         }
       }
@@ -3312,6 +5080,54 @@
           "stringUnit": {
             "state": "translated",
             "value": "must not be empty."
+          }
+        }
+      }
+    },
+    "source.label": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etikett"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Label"
+          }
+        }
+      }
+    },
+    "source.research": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Research"
+          }
+        }
+      }
+    },
+    "source.user": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutzer"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "User"
           }
         }
       }

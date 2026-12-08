@@ -6,47 +6,41 @@ public struct ImportOutcome: Equatable, Sendable {
     public var bottleCount = 0
     public var photoCount = 0
     public var openQuestionCount = 0
-    /// Numbers of the wines this import created, in file order.
+    /// Numbers of the wines this import created, in order.
     public var newWineNumbers: [Int] = []
-    /// Numbers of existing wines that got a bottle, in file order.
+    /// Numbers of existing wines that got a bottle, in order.
     public var matchedWineNumbers: [Int] = []
 }
 
-/// The two halves of an import. `prepare` checks the photos and shrinks them
-/// off the main actor; `Cellar.importReview` then writes everything in one
-/// save. The caller deletes the originals from `incoming/` only after that
-/// save succeeded, so a failed import never loses a photo.
-public enum CellarImporter {
-    /// The shrunk photos by file name.
-    public typealias PreparedPhotos = [String: PhotoShrinker.Result]
+/// A photo shrunk for the store, with its file's name.
+public struct PreparedPhoto: Sendable {
+    public var name: String
+    public var image: PhotoShrinker.Result
+}
 
+/// The two halves of an import. `prepare` shrinks the photos off the main
+/// actor; `Cellar.importBottles` then writes everything in one save.
+public enum CellarImporter {
+    /// Shrinks every list of photos, keeping the lists and their order.
     @concurrent
-    public static func preparePhotos(for file: ReviewFile, incoming: URL) async throws(ImportError) -> PreparedPhotos {
-        var paths: [String: URL] = [:]
-        for (index, bottle) in file.bottles.enumerated() {
-            for name in bottle.photos {
-                let url = incoming.appending(path: name, directoryHint: .notDirectory)
-                guard FileManager.default.fileExists(atPath: url.path) else {
-                    throw ImportError(String(localized: "Bottle \(index + 1): the photo \(name) isn’t in incoming/."))
-                }
-                paths[name] = url
-            }
-        }
+    public static func prepare(_ lists: [[ImportPhoto]]) async throws(ImportError) -> [[PreparedPhoto]] {
         do {
-            return try await withThrowingTaskGroup(of: (String, PhotoShrinker.Result).self) { group in
-                for (name, url) in paths {
-                    group.addTask {
-                        let data = try Data(contentsOf: url)
-                        do {
-                            return (name, try await PhotoShrinker.shrink(data))
-                        } catch {
-                            throw ImportError(String(localized: "The photo \(name) can’t be read as an image."))
+            return try await withThrowingTaskGroup(of: (Int, Int, PreparedPhoto).self) { group in
+                for (list, photos) in lists.enumerated() {
+                    for (position, photo) in photos.enumerated() {
+                        group.addTask {
+                            do {
+                                let image = try await PhotoShrinker.shrink(photo.data)
+                                return (list, position, PreparedPhoto(name: photo.name, image: image))
+                            } catch {
+                                throw ImportError(String(localized: "The photo \(photo.name) can’t be read as an image."))
+                            }
                         }
                     }
                 }
-                var result: PreparedPhotos = [:]
-                for try await (name, photo) in group { result[name] = photo }
-                return result
+                var found: [[Int: PreparedPhoto]] = lists.map { _ in [:] }
+                for try await (list, position, photo) in group { found[list][position] = photo }
+                return found.map { list in list.keys.sorted().compactMap { list[$0] } }
             }
         } catch let error as ImportError {
             throw error
@@ -57,19 +51,16 @@ public enum CellarImporter {
 }
 
 extension Cellar {
-    /// Imports a decoded review file with its prepared photos, all or nothing,
-    /// and records it in the ledger. Not undoable.
+    /// Imports the bottles with their shrunk photos (one list per bottle), all
+    /// or nothing, and records the import in the ledger. Not undoable.
     @discardableResult
-    public func importReview(
-        _ file: ReviewFile, photos: CellarImporter.PreparedPhotos,
-        fileName: String, fileModified: Date?, now: Date = .now
+    public func importBottles(
+        _ request: ImportRequest, photos: [[PreparedPhoto]], now: Date = .now
     ) throws(ImportError) -> ImportOutcome {
         do {
-            let outcome = try writeReview(file, photos: photos, now: now)
-            let record = try ledgerRecord(fileName: fileName)
-            record.fileModified = fileModified
-            record.statusRaw = ImportStatus.imported.rawValue
-            record.message = nil
+            let outcome = try write(request, photos: photos, now: now)
+            let record = ImportRecord(fileName: "agent-\(UUID().uuidString)", fileModified: nil, status: .imported)
+            context.insert(record)
             record.bottleCount = outcome.bottleCount
             record.photoCount = outcome.photoCount
             record.newWineCount = outcome.newWineNumbers.count
@@ -88,32 +79,6 @@ extension Cellar {
         }
     }
 
-    /// Records a failed file, so it is only retried by Try Again or a change.
-    public func recordImportFailure(fileName: String, fileModified: Date?, message: String, now: Date = .now) {
-        context.rollback()
-        guard let record = try? ledgerRecord(fileName: fileName) else { return }
-        record.fileModified = fileModified
-        record.statusRaw = ImportStatus.failed.rawValue
-        record.message = message
-        record.bottleCount = 0
-        record.newWineCount = 0
-        record.newWineNumbers = nil
-        record.matchedWineNumbers = nil
-        record.finishedAt = now
-        try? context.save()
-    }
-
-    /// Records files that were in the folder before it was chosen as done.
-    public func recordSkipped(_ files: [(name: String, modified: Date?)], now: Date = .now) throws {
-        let known = Set(try importRecords().map(\.fileName))
-        for file in files where !known.contains(file.name) {
-            let record = ImportRecord(fileName: file.name, fileModified: file.modified, status: .skipped)
-            record.finishedAt = now
-            context.insert(record)
-        }
-        try save()
-    }
-
     public func importRecords() throws -> [ImportRecord] {
         try context.fetch(FetchDescriptor<ImportRecord>())
     }
@@ -129,72 +94,63 @@ extension Cellar {
         return try context.fetch(descriptor).first
     }
 
-    private func ledgerRecord(fileName: String) throws -> ImportRecord {
-        var descriptor = FetchDescriptor<ImportRecord>(predicate: #Predicate { $0.fileName == fileName })
-        descriptor.fetchLimit = 1
-        if let record = try context.fetch(descriptor).first { return record }
-        let record = ImportRecord(fileName: fileName, fileModified: nil, status: .imported)
-        context.insert(record)
-        return record
-    }
-
-    private func writeReview(_ file: ReviewFile, photos: CellarImporter.PreparedPhotos, now: Date) throws -> ImportOutcome {
+    private func write(_ request: ImportRequest, photos: [[PreparedPhoto]], now: Date) throws -> ImportOutcome {
         var outcome = ImportOutcome()
         var nextNumber = try nextWineNumber()
         var bySignature: [String: Wine] = [:]
-        for wine in try wines() where bySignature[wine.signature] == nil {
-            bySignature[wine.signature] = wine
+        var byNumber: [Int: Wine] = [:]
+        for wine in try wines().sorted(by: { $0.number < $1.number }) {
+            byNumber[wine.number] = wine
+            if bySignature[wine.signature] == nil { bySignature[wine.signature] = wine }
         }
         var grapes = GrapeIndex(try self.grapes())
+        // The photos each wine has so far, also those added by this import.
+        var photoCounts: [Int: Int] = [:]
 
-        for (index, item) in file.bottles.enumerated() {
-            // Grapes first: canonical varieties and the aliases learned from labels.
-            let resolved = (item.wine.grapes ?? []).map { grape in
-                (grapes.resolve(name: grape.canonical, color: grape.color.rawValue, in: context), grape)
-            }
-            for (grape, entry) in resolved {
-                if let label = entry.labelName, label != entry.canonical {
-                    grapes.learnAlias(label, for: grape, in: context)
-                }
-            }
-
+        for (index, item) in request.bottles.enumerated() {
             let wine: Wine
             var isNew = false
-            switch item.dedup {
-            case .matchExisting(let number):
-                guard let existing = try self.wine(number: number) else {
+            if let number = item.wineNumber {
+                guard let existing = byNumber[number] else {
                     throw ImportError(String(localized: "Bottle \(index + 1): wine \(number) isn’t in the cellar."))
                 }
                 wine = existing
-            case .newWine:
+            } else {
+                guard let values = item.wine else {
+                    throw ImportError(String(localized: "Bottle \(index + 1): “\("wine")” \(String(localized: "is missing."))"))
+                }
+                // Grapes first: canonical varieties and the synonyms learned from labels.
+                let resolved = (values.grapes ?? []).map { entry in (grapes.resolve(entry, in: context), entry) }
                 let signature = Signature.compute(Signature.Input(
-                    producer: item.wine.producer, vintage: item.wine.vintage, appellation: item.wine.appellation,
-                    vineyard: item.wine.vineyard, name: item.wine.name, qualityLevel: item.wine.qualityLevel,
-                    wineType: item.wine.wineType?.rawValue, grapes: resolved.map { $0.0.name }
+                    producer: values.producer, vintage: values.vintage, appellation: values.appellation,
+                    vineyard: values.vineyard, name: values.name, qualityLevel: values.qualityLevel,
+                    wineType: values.wineType?.rawValue, grapes: resolved.map(\.0.grape.name)
                 ))
                 if let match = bySignature[signature] {
                     wine = match
                 } else {
-                    wine = Wine(number: nextNumber, producer: item.wine.producer)
+                    wine = Wine(number: nextNumber, producer: values.producer)
                     nextNumber += 1
                     context.insert(wine)
-                    apply(item.wine, to: wine, signature: signature, now: now)
+                    apply(values, to: wine, signature: signature, now: now)
                     for (position, (grape, entry)) in resolved.enumerated() {
                         let link = WineGrape()
                         link.position = position
-                        link.labelName = entry.labelName
+                        link.labelName = grape.labelName
                         link.percentage = entry.percentage
                         context.insert(link)
                         link.wine = wine
-                        link.grape = grape
+                        link.grape = grape.grape
                     }
                     bySignature[signature] = wine
+                    byNumber[wine.number] = wine
+                    photoCounts[wine.number] = 0
                     isNew = true
                 }
             }
             if isNew {
                 outcome.newWineNumbers.append(wine.number)
-            } else if !outcome.newWineNumbers.contains(wine.number) {
+            } else if !outcome.newWineNumbers.contains(wine.number), !outcome.matchedWineNumbers.contains(wine.number) {
                 outcome.matchedWineNumbers.append(wine.number)
             }
 
@@ -204,28 +160,27 @@ extension Cellar {
             apply(item.bottle, to: bottle, now: now)
             outcome.bottleCount += 1
 
-            let existingPhotos = wine.photos?.count ?? 0
-            for (position, name) in item.photos.enumerated() {
-                guard let prepared = photos[name] else {
-                    throw ImportError(String(localized: "Bottle \(index + 1): the photo \(name) isn’t in incoming/."))
-                }
-                let photo = Photo(fileName: name)
-                photo.imageData = prepared.image
-                photo.thumbnailData = prepared.thumbnail
-                photo.position = existingPhotos + position
-                photo.isPrimary = isNew && position == 0
+            let count = photoCounts[wine.number] ?? (wine.photos?.count ?? 0)
+            let own = index < photos.count ? photos[index] : []
+            for (offset, prepared) in own.enumerated() {
+                let photo = Photo(fileName: prepared.name)
+                photo.imageData = prepared.image.image
+                photo.thumbnailData = prepared.image.thumbnail
+                photo.position = count + offset
+                photo.isPrimary = count == 0 && offset == 0
                 photo.createdAt = now
                 context.insert(photo)
                 photo.wine = wine
                 outcome.photoCount += 1
             }
+            photoCounts[wine.number] = count + own.count
             outcome.openQuestionCount += item.openQuestions?.count ?? 0
             wine.updatedAt = now
         }
         return outcome
     }
 
-    private func apply(_ values: ReviewWine, to wine: Wine, signature: String, now: Date) {
+    private func apply(_ values: ImportWine, to wine: Wine, signature: String, now: Date) {
         wine.producer = values.producer
         wine.name = values.name
         wine.vintage = values.vintage
@@ -257,15 +212,15 @@ extension Cellar {
         wine.updatedAt = now
     }
 
-    private func apply(_ values: ReviewBottleData, to bottle: Bottle, now: Date) {
+    private func apply(_ values: ImportBottleData, to bottle: Bottle, now: Date) {
         bottle.sizeML = values.sizeML ?? 750
         bottle.location = values.location
-        bottle.purchaseDate = Day.parse(iso: values.purchaseDate)
+        bottle.purchaseDate = values.purchaseDate.flatMap { Day.parse(day: $0) }
         bottle.purchasePrice = values.purchasePrice
         bottle.vendor = values.vendor
         bottle.price = values.price
         bottle.status = values.status ?? .inStock
-        bottle.drunkOn = Day.parse(iso: values.drunkOn)
+        bottle.drunkOn = values.drunkOn.flatMap { Day.parse(day: $0) }
         bottle.personalRating = values.personalRating
         bottle.createdAt = now
         bottle.updatedAt = now
@@ -273,35 +228,5 @@ extension Cellar {
 
     static func json<T: Encodable>(_ value: T) -> String? {
         (try? JSONEncoder.sorted.encode(value)).flatMap { String(data: $0, encoding: .utf8) }
-    }
-}
-
-/// Canonical grapes by name and aliases by text, growing as a batch adds them.
-@MainActor
-struct GrapeIndex {
-    private var byName: [String: Grape] = [:]
-    private var aliases: Set<String> = []
-
-    init(_ grapes: [Grape]) {
-        for grape in grapes {
-            byName[grape.name] = byName[grape.name] ?? grape
-            for alias in grape.aliases ?? [] { aliases.insert(alias.alias) }
-        }
-    }
-
-    mutating func resolve(name: String, color: String?, in context: ModelContext) -> Grape {
-        if let grape = byName[name] { return grape }
-        let grape = Grape(name: name, colorRaw: color)
-        context.insert(grape)
-        byName[name] = grape
-        return grape
-    }
-
-    mutating func learnAlias(_ alias: String, for grape: Grape, in context: ModelContext) {
-        guard !aliases.contains(alias) else { return }
-        let entry = GrapeAlias(alias: alias)
-        context.insert(entry)
-        entry.grape = grape
-        aliases.insert(alias)
     }
 }

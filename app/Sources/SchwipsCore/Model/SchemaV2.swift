@@ -16,8 +16,9 @@ public enum SchemaV2: VersionedSchema {
     public final class Wine {
         public var id: UUID = UUID()
         /// The wine's number: the web app's id for copied wines, the next free
-        /// one for new wines. Review files (`match_existing`) and
-        /// `schwips://wine/<number>` links refer to it. Unique by the operations.
+        /// one for new wines. Agents (`wine_number`) and
+        /// `schwips://wine/<number>` links refer to it. Unique by the
+        /// operations, and never given to a second wine.
         public var number: Int = 0
         public var producer: String = ""
         public var name: String?
@@ -164,9 +165,10 @@ public enum SchemaV2: VersionedSchema {
         }
     }
 
-    /// One review file the app has seen: imported, failed, or skipped because
-    /// it was already in the folder when it was chosen. `/import-wines` polls
-    /// it by file name.
+    /// The import ledger: one `imported` record per import (`fileName` is
+    /// "agent-<uuid>"; older rows are review files, also `failed` or `skipped`).
+    /// A deleted wine leaves a `skipped` record with its number in
+    /// `newWineNumbers`, so the number is not used again.
     @Model
     public final class ImportRecord {
         public var id: UUID = UUID()

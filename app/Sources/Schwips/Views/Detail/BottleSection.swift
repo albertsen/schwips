@@ -39,6 +39,11 @@ struct BottleSection: View {
                 .background(RoundedRectangle(cornerRadius: 8).strokeBorder(.separator))
             }
         }
+        // An agent may remove a bottle whose popover or alert is open.
+        .onChange(of: wine.allBottles.map(\.id)) { _, ids in
+            if let id = drinking?.id, !ids.contains(id) { drinking = nil }
+            if let id = removing?.id, !ids.contains(id) { removing = nil }
+        }
         .onChange(of: model.markDrunkRequest) {
             drinking = wine.inStockBottles.first
         }
@@ -50,7 +55,7 @@ struct BottleSection: View {
             Button("Remove Bottle", role: .destructive) { perform { try cellar.removeBottle(bottle) } }
             Button("Cancel", role: .cancel) {}
         } message: { bottle in
-            Text("\(WineText.fullName(wine)), \(bottle.sizeML) ml. Remove a bottle that was added by mistake. To record a bottle you opened, use Mark as Drunk.")
+            Text("\(wine.fullName), \(bottle.sizeML) ml. Remove a bottle that was added by mistake. To record a bottle you opened, use Mark as Drunk.")
         }
         .alert(Text(verbatim: errorMessage ?? ""), isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
             Button("OK") { errorMessage = nil }

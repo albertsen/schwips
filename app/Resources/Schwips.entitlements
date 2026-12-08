@@ -4,12 +4,8 @@
 <dict>
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
-	<!-- The Schwips runtime folder the user chooses: review files and photos
-	     in incoming/, the web app's data/ and photos/ for the one-time copy. -->
-	<key>com.apple.security.files.user-selected.read-write</key>
-	<true/>
-	<!-- Keeps access to that folder across launches. -->
-	<key>com.apple.security.files.bookmarks.app-scope</key>
+	<!-- Listens on 127.0.0.1 for schwips-mcp, the MCP server agents start. -->
+	<key>com.apple.security.network.server</key>
 	<true/>
 </dict>
 </plist>

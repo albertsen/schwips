@@ -1,5 +1,6 @@
 APP        := build/Schwips.app
 BIN        := .build/release/schwips
+MCP_BIN    := .build/release/schwips-mcp
 CATALOG    := Resources/Localizable.xcstrings
 INSTALLED  := /Applications/Schwips.app
 LSREGISTER := /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister
@@ -11,6 +12,7 @@ STRINGS_DIR := $(CURDIR)/build/strings
 # certificate. It uses no restricted entitlement (no iCloud yet), so no
 # provisioning profile is needed.
 SIGN_ID      := Apple Development
+MCP_ID       := de.juergenalbertsen.schwips.mcp
 ENTITLEMENTS := Resources/Schwips.entitlements
 
 .DEFAULT_GOAL := build
@@ -18,21 +20,25 @@ ENTITLEMENTS := Resources/Schwips.entitlements
 .PHONY: build app install test strings icon clean
 
 # Rebuilt only when a source file is newer than the binary.
-$(BIN): $(SOURCES)
+$(BIN) $(MCP_BIN): $(SOURCES)
 	swift build -c release
 
 build: $(BIN)
 
-# build/Schwips.app: the binary, Info.plist, the icon and the compiled catalog
-# (en.lproj, de.lproj) in the main bundle, where SwiftUI and the core find
-# their texts. Signed with the hardened runtime and the sandbox entitlements.
-app: $(BIN) $(CATALOG) Resources/Info.plist Resources/AppIcon.icns $(ENTITLEMENTS)
+# build/Schwips.app: the binary, schwips-mcp (the MCP server agents start; not
+# sandboxed, and signed before the bundle, whose seal covers it), Info.plist,
+# the icon and the compiled catalog (en.lproj, de.lproj) in the main bundle,
+# where SwiftUI and the core find their texts. Signed with the hardened runtime
+# and the sandbox entitlements.
+app: $(BIN) $(MCP_BIN) $(CATALOG) Resources/Info.plist Resources/AppIcon.icns $(ENTITLEMENTS)
 	rm -rf $(APP)
 	mkdir -p $(APP)/Contents/MacOS $(APP)/Contents/Resources
 	cp $(BIN) $(APP)/Contents/MacOS/Schwips
+	cp $(MCP_BIN) $(APP)/Contents/MacOS/schwips-mcp
 	cp Resources/Info.plist $(APP)/Contents/Info.plist
 	cp Resources/AppIcon.icns $(APP)/Contents/Resources/AppIcon.icns
 	$(XCSTRINGSTOOL) compile $(CATALOG) --output-directory $(APP)/Contents/Resources
+	codesign --force --options runtime --identifier $(MCP_ID) --sign "$(SIGN_ID)" $(APP)/Contents/MacOS/schwips-mcp
 	codesign --force --options runtime --entitlements $(ENTITLEMENTS) --sign "$(SIGN_ID)" $(APP)
 	$(LSREGISTER) -f $(APP)
 

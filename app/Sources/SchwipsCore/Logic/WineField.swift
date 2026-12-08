@@ -1,7 +1,7 @@
 import Foundation
 
 /// A wine field that can be edited in place. The raw value is the key in the
-/// provenance map, the same names the review files use.
+/// provenance map, the same names the agent tools use.
 public enum WineField: String, CaseIterable, Sendable {
     case producer
     case name

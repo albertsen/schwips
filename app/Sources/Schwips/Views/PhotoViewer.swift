@@ -57,7 +57,7 @@ struct PhotoViewer: View {
                 .padding(12)
                 .frame(maxWidth: .infinity)
                 .background(.black.opacity(0.35))
-                .navigationTitle(Text(verbatim: "\(WineText.fullName(wine)) — \(photos[index].fileName)"))
+                .navigationTitle(Text(verbatim: "\(wine.fullName) — \(photos[index].fileName)"))
                 #if os(macOS)
                 .navigationSubtitle(Text("\(index + 1) of \(photos.count)"))
                 #endif

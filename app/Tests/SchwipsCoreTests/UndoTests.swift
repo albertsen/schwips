@@ -71,4 +71,63 @@ struct UndoTests {
         cellar.undoManager?.undo()
         #expect(try refetch(cellar, 1).allBottles.count == 2)
     }
+
+    /// An agent works on the same context, without the window's undo manager.
+    private func agent(_ cellar: Cellar) -> Cellar {
+        Cellar(context: cellar.context)
+    }
+
+    @Test func anAgentsChangeToTheSameWineSurvivesUndoAndRedo() throws {
+        let cellar = try makeCellar(undo: true)
+        let wine = try addWine(cellar, number: 1, producer: "Diel")
+        try cellar.edit(.region, to: "Nahe", on: wine)
+        try agent(cellar).setRating(4, on: wine)
+        try agent(cellar).edit(.country, to: "Deutschland", on: wine)
+        let touched = wine.updatedAt
+        cellar.undoManager?.undo()
+        #expect(wine.region == nil)
+        #expect(wine.rating == 4 && wine.country == "Deutschland")
+        #expect(wine.dataSources["region"] == nil && wine.dataSources["country"] == .user)
+        #expect(wine.updatedAt == touched)
+        cellar.undoManager?.redo()
+        #expect(try refetch(cellar, 1).region == "Nahe")
+        #expect(wine.rating == 4 && wine.country == "Deutschland")
+        #expect(wine.dataSources["region"] == .user && wine.dataSources["country"] == .user)
+    }
+
+    @Test func theMatchKeyIsRecomputedFromWhatIsThere() throws {
+        let cellar = try makeCellar(undo: true)
+        let wine = try addWine(cellar, number: 1, producer: "Diel")
+        try cellar.edit(.producer, to: "Schlossgut Diel", on: wine)
+        try agent(cellar).edit(.name, to: "Goldloch", on: wine)
+        cellar.undoManager?.undo()
+        #expect(wine.producer == "Diel" && wine.name == "Goldloch")
+        #expect(wine.signature == Signature.compute(wine.signatureInput))
+        cellar.undoManager?.redo()
+        #expect(wine.signature == Signature.compute(wine.signatureInput))
+    }
+
+    @Test func anAgentsChangeToTheSameBottleSurvivesUndoAndRedo() throws {
+        let cellar = try makeCellar(undo: true)
+        let wine = try addWine(cellar, number: 1, producer: "Diel")
+        let bottle = try #require(wine.inStockBottles.first)
+        try cellar.markDrunk(bottle)
+        try agent(cellar).setLocation("Regal 2", of: bottle)
+        cellar.undoManager?.undo()
+        #expect(bottle.status == .inStock && bottle.drunkOn == nil && bottle.location == "Regal 2")
+        cellar.undoManager?.redo()
+        let stored = try #require(try refetch(cellar, 1).allBottles.first)
+        #expect(stored.status == .consumed && stored.location == "Regal 2")
+    }
+
+    @Test func redoingAnAddedBottleKeepsTheAgentsChange() throws {
+        let cellar = try makeCellar(undo: true)
+        let wine = try addWine(cellar, number: 1, producer: "Diel", inStock: 0)
+        let bottle = try cellar.addBottle(to: wine)
+        try agent(cellar).setLocation("Regal 2", of: bottle)
+        cellar.undoManager?.undo()
+        #expect(wine.allBottles.isEmpty)
+        cellar.undoManager?.redo()
+        #expect(try refetch(cellar, 1).allBottles.first?.location == "Regal 2")
+    }
 }

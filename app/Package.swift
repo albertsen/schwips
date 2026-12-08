@@ -6,34 +6,33 @@ let package = Package(
     platforms: [.macOS("27.0"), .iOS("27.0")],
     products: [
         .library(name: "SchwipsCore", targets: ["SchwipsCore"]),
-        .library(name: "SchwipsWebCellar", targets: ["SchwipsWebCellar"]),
         .executable(name: "schwips", targets: ["Schwips"]),
+        .executable(name: "schwips-mcp", targets: ["SchwipsMCP"]),
     ],
     targets: [
-        // Display-free core: model, store, operations, import and pure logic.
+        // Display-free core: model, store, operations, import, agent tools and pure logic.
         .target(
             name: "SchwipsCore",
-            swiftSettings: [.swiftLanguageMode(.v6)]
-        ),
-        // Reads the SvelteKit web app's SQLite database once, for the copy on
-        // first launch. Its own target so the core stays Foundation and SwiftData.
-        .target(
-            name: "SchwipsWebCellar",
-            dependencies: ["SchwipsCore"],
             swiftSettings: [.swiftLanguageMode(.v6)]
         ),
         // The Mac app. Every declaration is @MainActor by default.
         .executableTarget(
             name: "Schwips",
-            dependencies: ["SchwipsCore", "SchwipsWebCellar"],
+            dependencies: ["SchwipsCore"],
             swiftSettings: [
                 .swiftLanguageMode(.v6),
                 .defaultIsolation(MainActor.self),
             ]
         ),
+        // The MCP server agents start, bundled inside Schwips.app.
+        .executableTarget(
+            name: "SchwipsMCP",
+            dependencies: ["SchwipsCore"],
+            swiftSettings: [.swiftLanguageMode(.v6)]
+        ),
         .testTarget(
             name: "SchwipsCoreTests",
-            dependencies: ["SchwipsCore", "SchwipsWebCellar"],
+            dependencies: ["SchwipsCore"],
             // The fixtures are read through #filePath, not as package resources.
             exclude: ["Fixtures"],
             swiftSettings: [.swiftLanguageMode(.v6)]
