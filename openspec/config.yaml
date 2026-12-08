@@ -1,0 +1,20 @@
+schema: spec-driven
+
+context: |
+  AGENTS.md at the repository root holds the project conventions; follow it.
+  Write all artifacts in English. Quote every user-visible text in English and German.
+  Ask the user about open product and architecture decisions before writing them
+  down; never pick a default silently.
+  The user tests UI changes by hand on the real store. Never start the app on it.
+
+rules:
+  tasks:
+    - End each group that changes the UI with a hand-test task for the user.
+
+operations:
+  apply:
+    guidance:
+      - Stop at a hand-test task; tick it only after the user confirms.
+  archive:
+    guidance:
+      - Bring AGENTS.md and README.md up to the current state of the code.
